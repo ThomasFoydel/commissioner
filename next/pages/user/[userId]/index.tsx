@@ -1,14 +1,15 @@
-import Link from 'next/link'
-import { NextPage } from 'next'
-import { useRouter } from 'next/router'
 import { useQuery } from '@apollo/client'
+import { NextPage } from 'next'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
 import { H, Level } from 'react-accessible-headings'
+
 import { userProfileQuery, userVotesQuery } from '../../../apollo/queries'
 import CommissionSummary from '../../../components/CommissionSummary'
 import EntrySummary from '../../../components/EntrySummary'
-import VoteSummary from '../../../components/VoteSummary'
 import LoadingDots from '../../../components/LoadingDots'
 import TypeOut from '../../../components/TypeOut'
+import VoteSummary from '../../../components/VoteSummary'
 import Layout from '../../layouts/CRT'
 
 const UserProfile = () => {

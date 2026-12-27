@@ -1,12 +1,13 @@
-import { NextPage } from 'next'
-import { useRouter } from 'next/router'
 import { useQuery } from '@apollo/client'
 import { useEthers } from '@usedapp/core'
+import { NextPage } from 'next'
+import { useRouter } from 'next/router'
 import { H, Level } from 'react-accessible-headings'
-import VoteSummary from '../../../components/VoteSummary'
-import LoadingDots from '../../../components/LoadingDots'
+
 import { userVotesQuery } from '../../../apollo/queries'
+import LoadingDots from '../../../components/LoadingDots'
 import TypeOut from '../../../components/TypeOut'
+import VoteSummary from '../../../components/VoteSummary'
 import Layout from '../../layouts/CRT'
 
 const UserVotes = () => {

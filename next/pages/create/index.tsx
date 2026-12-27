@@ -1,5 +1,6 @@
 import { NextPage } from 'next'
 import { H, Level } from 'react-accessible-headings'
+
 import CommissionForm from '../../components/CommissionForm'
 import Layout from '../layouts/CRT'
 

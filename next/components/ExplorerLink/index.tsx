@@ -1,10 +1,12 @@
 import { useEthers } from '@usedapp/core'
+
 import { truncate } from '../../utils'
 import TypeOut from '../TypeOut'
 
 const ExplorerLink = ({ tx, label }: { tx: string; label?: string }) => {
   const { chainId } = useEthers()
-  const explorerUrl = Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${tx}` : undefined
+  const explorerUrl =
+    Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${tx}` : undefined
 
   return (
     <>

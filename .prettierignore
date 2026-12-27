@@ -1,0 +1,9 @@
+**/node_modules/**
+**/.next/**
+**/build/**
+**/generated/**
+**/coverage/**
+**/dist/**
+**/*.lock
+
+next/utils/ethers/ABIs/*.json

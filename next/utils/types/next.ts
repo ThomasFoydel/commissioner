@@ -1,4 +1,4 @@
-import type { NextComponentType, NextPageContext, NextLayoutComponentType } from 'next'
+import type { NextComponentType, NextLayoutComponentType, NextPageContext } from 'next'
 import type { AppProps } from 'next/app'
 import { ReactNode } from 'react'
 

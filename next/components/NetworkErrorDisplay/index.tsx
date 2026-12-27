@@ -1,6 +1,6 @@
-import { toast } from 'react-toastify'
-import React, { useEffect } from 'react'
 import { useEthers } from '@usedapp/core'
+import React, { useEffect } from 'react'
+import { toast } from 'react-toastify'
 
 const NetworkErrorDisplay = () => {
   const { chainId } = useEthers()

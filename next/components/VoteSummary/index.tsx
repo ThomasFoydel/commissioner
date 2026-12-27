@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import InterplanetaryContent from '../InterplanetaryContent'
-import ContributionSummary from '../ContributionSummary'
+
 import { truncate } from '../../utils'
+import ContributionSummary from '../ContributionSummary'
+import InterplanetaryContent from '../InterplanetaryContent'
 import TypeOut from '../TypeOut'
 
 const VoteSummary = ({ vote }: { vote: Vote }) => {

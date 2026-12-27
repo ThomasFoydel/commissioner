@@ -2,7 +2,7 @@
   z-index: 2 !important;
 }
 .Toastify__progress-bar {
-    background:  #d0fc7e !important;
+  background: #d0fc7e !important;
 }
 .Toastify__toast--info,
 .Toastify__toast--error,

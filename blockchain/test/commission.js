@@ -267,7 +267,7 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
       blocked = false
     } catch (err) {
       blocked = true
-      assert(err.message.includes("No one has won yet!"))
+      assert(err.message.includes('No one has won yet!'))
     }
     assert(blocked)
   })
@@ -369,7 +369,9 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
     const balanceAfterSelection = await web3.eth.getBalance(commissioner)
     const selectionDetails = await web3.eth.getTransaction(selectionTx.tx)
     const gasCost = BigInt(selectionTx.receipt.gasUsed) * BigInt(selectionDetails.gasPrice)
-    const actualPayout = Number(BigInt(balanceAfterSelection) - BigInt(balancePriorToSelection) + gasCost)
+    const actualPayout = Number(
+      BigInt(balanceAfterSelection) - BigInt(balancePriorToSelection) + gasCost
+    )
     const diff = tenPercent - actualPayout
     const diffDividedByTenPercent = diff / tenPercent
     assert(parseInt(balanceAfterSelection) > parseInt(balancePriorToSelection))

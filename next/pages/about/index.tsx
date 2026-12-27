@@ -1,7 +1,8 @@
 import { NextPage } from 'next'
 import { H, Level } from 'react-accessible-headings'
-import { aboutMessage } from '../../utils/terminal/messages'
+
 import TypeOut from '../../components/TypeOut'
+import { aboutMessage } from '../../utils/terminal/messages'
 import Layout from '../layouts/CRT'
 
 const About = () => (

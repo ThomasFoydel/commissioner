@@ -1,5 +1,5 @@
-import Typist from 'react-typist'
 import React, { useState } from 'react'
+import Typist from 'react-typist'
 
 const LoadingDots = () => {
   let texts = ['...', '...']

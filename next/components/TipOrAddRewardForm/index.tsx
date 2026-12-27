@@ -1,8 +1,9 @@
-import { Contract } from 'ethers'
-import { toast } from 'react-toastify'
 import { useEthers } from '@usedapp/core'
+import { Contract } from 'ethers'
 import { Interface, parseEther } from 'ethers/lib/utils'
 import React, { ChangeEvent, FormEvent, useState } from 'react'
+import { toast } from 'react-toastify'
+
 import commissionABI from '../../utils/ethers/ABIs/commissionABI.json'
 
 export enum FormType {

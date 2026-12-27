@@ -1,15 +1,17 @@
-import Head from 'next/head'
-import { ReactNode } from 'react'
-import { NextComponentType } from 'next'
-import { ThemeProvider } from 'next-themes'
 import 'react-toastify/dist/ReactToastify.css'
+import '../styles/globals.css'
+
 import { ApolloProvider } from '@apollo/client'
+import { NextComponentType } from 'next'
 import type { AppContext, AppInitialProps, AppLayoutProps } from 'next/app'
+import Head from 'next/head'
+import { ThemeProvider } from 'next-themes'
+import { ReactNode } from 'react'
+
+import { client } from '../apollo/client'
+import Header from '../components/Header'
 import NetworkErrorDisplay from '../components/NetworkErrorDisplay'
 import DappProvider from '../utils/ethers/DappProvider'
-import Header from '../components/Header'
-import { client } from '../apollo/client'
-import '../styles/globals.css'
 
 const MyApp: NextComponentType<AppContext, AppInitialProps, AppLayoutProps> = ({
   Component,

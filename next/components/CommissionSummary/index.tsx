@@ -1,8 +1,9 @@
-import Link from 'next/link'
 import { formatEther } from 'ethers/lib/utils'
+import Link from 'next/link'
 import { H, Level } from 'react-accessible-headings'
-import InterplanetaryContent from '../InterplanetaryContent'
+
 import { truncate } from '../../utils'
+import InterplanetaryContent from '../InterplanetaryContent'
 import TypeOut from '../TypeOut'
 
 const CommissionSummary = ({

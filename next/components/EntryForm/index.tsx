@@ -1,12 +1,13 @@
-import { Contract } from 'ethers'
-import React, { useState } from 'react'
-import { Interface } from 'ethers/lib/utils'
-import { H, Level } from 'react-accessible-headings'
 import { useEthers } from '@usedapp/core'
-import commissionABI from '../../utils/ethers/ABIs/commissionABI.json'
-import TextUpload from '../../components/TextUpload'
+import { Contract } from 'ethers'
+import { Interface } from 'ethers/lib/utils'
+import React, { useState } from 'react'
+import { H, Level } from 'react-accessible-headings'
 import { toast } from 'react-toastify'
+
+import TextUpload from '../../components/TextUpload'
 import { truncate } from '../../utils'
+import commissionABI from '../../utils/ethers/ABIs/commissionABI.json'
 import TypeOut from '../TypeOut'
 
 const EntryForm = ({ id, onComplete }: { id: string; onComplete?: Function }) => {
@@ -15,7 +16,8 @@ const EntryForm = ({ id, onComplete }: { id: string; onComplete?: Function }) =>
   const [complete, setComplete] = useState(false)
   const [txHash, setTxHash] = useState('')
   const { account, library, chainId } = useEthers()
-  const explorerUrl = Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${txHash}` : undefined
+  const explorerUrl =
+    Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${txHash}` : undefined
 
   const commissionInterface = new Interface(commissionABI)
   const handleSubmit = async (e: React.FormEvent) => {
@@ -69,11 +71,7 @@ const EntryForm = ({ id, onComplete }: { id: string; onComplete?: Function }) =>
           </div>
           {txHash && explorerUrl && (
             <div className="text-center">
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href={explorerUrl}
-              >
+              <a target="_blank" rel="noopener noreferrer" href={explorerUrl}>
                 <TypeOut>txHash: {truncate(txHash)}</TypeOut>
               </a>
             </div>
