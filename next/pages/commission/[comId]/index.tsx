@@ -40,7 +40,7 @@ const CommissionDetails = () => {
   const [processingTrigger, setProcessingTrigger] = useState(false)
 
   const {
-    submittedEntries: entries,
+    submittedEntries: entries = [],
     canBeCancelled,
     winningAuthor,
     commissioner,
