@@ -106,17 +106,17 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
       from: account4,
       value: '10000000000',
     })
-    const firstForerunner = await commission.getForerunner()
+    const firstForerunner = await commission.getforerunner()
     await commission.vote(entry2.author, {
       from: account5,
       value: '100000000000',
     })
-    const secondForerunner = await commission.getForerunner()
+    const secondForerunner = await commission.getforerunner()
     await commission.vote(entry1.author, {
       from: account6,
       value: '100000000000',
     })
-    const thirdForerunner = await commission.getForerunner()
+    const thirdForerunner = await commission.getforerunner()
 
     assert(firstForerunner === entry1.author)
     assert(secondForerunner === entry2.author)
@@ -126,7 +126,7 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
   it('Should throw an error if getForerunner attempted before a vote', async () => {
     let blocked
     try {
-      await commission.getForerunner()
+      await commission.getforerunner()
       blocked = false
     } catch (err) {
       if (err) blocked = true
@@ -215,7 +215,7 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
       await commission.chooseWinner({ from: account1 })
       await commission.getWinningAuthor()
     } catch (err) {
-      assert(err.reason === "No forerunner")
+      assert(err.reason === 'No forerunner')
       reverted = true
     }
     assert(reverted)
@@ -265,10 +265,9 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
     try {
       await commission.getWinningAuthor()
       blocked = false
-    } catch ({ data }) {
-      const keys = Object.keys(data)
+    } catch (err) {
       blocked = true
-      assert(data[keys[0]].reason.length > 0)
+      assert(err.message.includes("No one has won yet!"))
     }
     assert(blocked)
   })
@@ -366,9 +365,11 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
     const rewardAtTimeOfSelection = await commission.reward()
     const tenPercent = parseInt(rewardAtTimeOfSelection) / 10
     await advanceFiveDays()
-    await commission.chooseWinner({ from: account1 })
+    const selectionTx = await commission.chooseWinner({ from: account1 })
     const balanceAfterSelection = await web3.eth.getBalance(commissioner)
-    const actualPayout = parseInt(balanceAfterSelection) - parseInt(balancePriorToSelection)
+    const selectionDetails = await web3.eth.getTransaction(selectionTx.tx)
+    const gasCost = BigInt(selectionTx.receipt.gasUsed) * BigInt(selectionDetails.gasPrice)
+    const actualPayout = Number(BigInt(balanceAfterSelection) - BigInt(balancePriorToSelection) + gasCost)
     const diff = tenPercent - actualPayout
     const diffDividedByTenPercent = diff / tenPercent
     assert(parseInt(balanceAfterSelection) > parseInt(balancePriorToSelection))
@@ -383,10 +384,12 @@ contract('Commission', ([owner, account1, account2, account3, account4, account5
     })
     const reward = await commission.reward()
     const balance1 = await web3.eth.getBalance(account1)
-    await commission.cancel({ from: account1 })
+    const cancelTx = await commission.cancel({ from: account1 })
     const balance2 = await web3.eth.getBalance(account1)
-    const diff = parseInt(balance2) - parseInt(balance1)
-    const changeRateDespiteSlippage = diff / parseInt(reward)
+    const tx = await web3.eth.getTransaction(cancelTx.tx)
+    const gasCost = BigInt(cancelTx.receipt.gasUsed) * BigInt(tx.gasPrice)
+    const diff = BigInt(balance2) - BigInt(balance1) + gasCost
+    const changeRateDespiteSlippage = Number(diff) / Number(reward)
     assert(changeRateDespiteSlippage > 0.99)
   })
 

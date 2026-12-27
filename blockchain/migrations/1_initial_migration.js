@@ -1,10 +1,7 @@
 const Migrations = artifacts.require("Migrations")
-const factory = artifacts.require("../contracts/Factory.sol")
-const SafeMath = artifacts.require("../contracts/SafeMath.sol")
+const Factory = artifacts.require("Factory")
 
-module.exports = function (deployer) {
-  deployer.deploy(SafeMath)
-  deployer.link(SafeMath, factory)
-  deployer.deploy(factory)
-  deployer.deploy(Migrations)
+module.exports = async function (deployer) {
+  await deployer.deploy(Migrations)
+  await deployer.deploy(Factory)
 }

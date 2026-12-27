@@ -1,18 +1,18 @@
-import { getChainById, useEthers } from '@usedapp/core'
+import { useEthers } from '@usedapp/core'
 import { truncate } from '../../utils'
 import TypeOut from '../TypeOut'
 
 const ExplorerLink = ({ tx, label }: { tx: string; label?: string }) => {
   const { chainId } = useEthers()
-  const chain = getChainById(Number(chainId))
+  const explorerUrl = Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${tx}` : undefined
 
   return (
     <>
-      {chain && (
+      {explorerUrl && (
         <a
           target="_blank"
           rel="noopener noreferrer"
-          href={chain.getExplorerTransactionLink(tx)}
+          href={explorerUrl}
           style={{
             textOverflow: 'ellipsis',
             width: '100%',

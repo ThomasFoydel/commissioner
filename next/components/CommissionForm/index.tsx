@@ -3,7 +3,7 @@ import { toast } from 'react-toastify'
 import { useRouter } from 'next/router'
 import React, { ChangeEvent, useState } from 'react'
 import { H, Level } from 'react-accessible-headings'
-import { getChainById, useEthers } from '@usedapp/core'
+import { useEthers } from '@usedapp/core'
 import { Interface, parseEther } from 'ethers/lib/utils'
 import factoryABI from '../../utils/ethers/ABIs/factoryABI.json'
 import useGetConfig from '../../utils/customHooks/useGetConfig'
@@ -21,7 +21,7 @@ const CommissionForm = ({ onComplete }: { onComplete?: Function }) => {
   const router = useRouter()
   const config = useGetConfig()
   const { account, library, chainId } = useEthers()
-  const chain = getChainById(Number(chainId))
+  const explorerUrl = Number(chainId) === 11155111 ? `https://sepolia.etherscan.io/tx/${txHash}` : undefined
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -106,12 +106,12 @@ const CommissionForm = ({ onComplete }: { onComplete?: Function }) => {
             </button>
           </form>
         </div>
-        {txHash && (
+        {txHash && explorerUrl && (
           <div className="text-center">
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href={chain.getExplorerTransactionLink(txHash)}
+              href={explorerUrl}
             >
               <TypeOut>txHash: {truncate(txHash)}</TypeOut>
             </a>

@@ -6,8 +6,8 @@ const NetworkErrorDisplay = () => {
   const { chainId } = useEthers()
 
   useEffect(() => {
-    if (chainId && chainId !== 5)
-      toast.error(`chain ${chainId} not supported. connect to goerli chain.`)
+    if (chainId && Number(chainId) !== 11155111)
+      toast.error(`chain ${chainId} not supported. connect to Sepolia.`)
   }, [chainId])
 
   return <></>

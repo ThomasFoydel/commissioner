@@ -46,3 +46,5 @@ subgraph/generated/
 
 # blockchain
 blockchain/build/
+
+/blockchain/.env
