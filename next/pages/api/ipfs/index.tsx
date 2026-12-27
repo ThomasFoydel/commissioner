@@ -19,6 +19,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .status(200)
         .json({ status: 'success', message: 'content uploaded to ipfs successfully', path })
     } catch (err) {
+      const error = err as any
+      console.error('IPFS upload failed:', {
+        message: error?.message,
+        status: error?.response?.status || error?.statusCode || error?.status,
+        response: error?.response?.data,
+      })
       return res.status(500).json({ status: 'error', message: 'ipfs upload failed' })
     }
   }
