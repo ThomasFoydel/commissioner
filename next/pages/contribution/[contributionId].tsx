@@ -55,7 +55,7 @@ const ContributionDetails = () => {
       <div className="m-2 p-2 crt-border rounded-sm">
         <TypeOut>TRANSACTION HASHES</TypeOut>
         {transactionHashes.map((hash: string) => (
-          <ExplorerLink tx={hash} />
+          <ExplorerLink key={hash} tx={hash} />
         ))}
       </div>
     </div>

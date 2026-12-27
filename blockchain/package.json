@@ -7,8 +7,9 @@
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "replace-abi": "node replaceABI.js"
+    "test": "truffle test",
+    "replace-abi": "node replaceABI.js",
+    "compile": "truffle compile"
   },
   "author": "Thomas Foydel",
   "license": "MIT",
