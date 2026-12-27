@@ -11,7 +11,10 @@ const PageSelector = ({ onChange, page }: { onChange: Function; page: number }) 
         >
           previous
         </button>
-        <button onClick={() => onChange((page: number) => page + 1)} className="button w-[120px] ml-2">
+        <button
+          onClick={() => onChange((page: number) => page + 1)}
+          className="button w-[120px] ml-2"
+        >
           next
         </button>
       </div>

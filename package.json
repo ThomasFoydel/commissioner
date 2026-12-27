@@ -16,12 +16,15 @@
     "install-subgraph": "yarn install --cwd ./subgraph",
     "install-all": "yarn add -D concurrently; concurrently \"yarn install --cwd ./next\" \"yarn install --cwd ./blockchain\" \"yarn install --cwd ./subgraph\"",
     "gbuild": "yarn --cwd subgraph build",
-    "gcodegen": "yarn --cwd subgraph codegen"
+    "gcodegen": "yarn --cwd subgraph codegen",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "author": "Thomas Foydel",
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {
-    "concurrently": "^7.6.0"
+    "concurrently": "^7.6.0",
+    "prettier": "3.6.2"
   }
 }

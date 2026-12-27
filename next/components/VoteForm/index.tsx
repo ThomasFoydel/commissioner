@@ -1,9 +1,10 @@
-import { Contract } from 'ethers'
-import { toast } from 'react-toastify'
 import { useEthers } from '@usedapp/core'
-import { H, Level } from 'react-accessible-headings'
+import { Contract } from 'ethers'
 import { Interface, parseEther } from 'ethers/lib/utils'
 import React, { ChangeEvent, FormEvent, useState } from 'react'
+import { H, Level } from 'react-accessible-headings'
+import { toast } from 'react-toastify'
+
 import commissionAbi from '../../utils/ethers/ABIs/commissionABI.json'
 
 const VoteForm = ({

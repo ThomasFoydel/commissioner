@@ -1,5 +1,5 @@
-import React, { FC, PropsWithChildren } from 'react'
 import { DAppProvider } from '@usedapp/core'
+import React, { FC, PropsWithChildren } from 'react'
 
 const sepolia = {
   chainId: 11155111,

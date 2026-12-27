@@ -1,7 +1,8 @@
-import { toast } from 'react-toastify'
 import React, { useState } from 'react'
-import { uploadTextToIpfs } from '../../utils/ipfs/client'
+import { toast } from 'react-toastify'
+
 import { truncate, truncateContent } from '../../utils'
+import { uploadTextToIpfs } from '../../utils/ipfs/client'
 import TypeOut from '../TypeOut'
 
 const TextUpload = ({ onPathChange, label }: { onPathChange: Function; label: string }) => {

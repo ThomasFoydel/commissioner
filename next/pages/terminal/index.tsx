@@ -1,50 +1,51 @@
-import { Contract } from 'ethers'
-import { DocumentNode } from 'graphql'
 import { useEthers } from '@usedapp/core'
-import { Interface } from 'ethers/lib/utils'
 import { useEventQueue } from 'crt-terminal'
-import React, { useState, useEffect } from 'react'
-import { fetchCommission, line, makeCommissionQuery, makeEntriesQuery } from '../../utils/terminal'
-import { commissionsPerPage, entriesPerPage } from '../../utils/constants'
-import factoryABI from '../../utils/ethers/ABIs/factoryABI.json'
-import useGetConfig from '../../utils/customHooks/useGetConfig'
+import { Contract } from 'ethers'
+import { Interface } from 'ethers/lib/utils'
+import { DocumentNode } from 'graphql'
+import React, { useEffect, useState } from 'react'
+
 import Display from '../../components/TerminalDisplay'
+import { commissionsPerPage, entriesPerPage } from '../../utils/constants'
+import useGetConfig from '../../utils/customHooks/useGetConfig'
+import factoryABI from '../../utils/ethers/ABIs/factoryABI.json'
+import { fetchCommission, line, makeCommissionQuery, makeEntriesQuery } from '../../utils/terminal'
 import {
-  handleDisplayCommissionDetails,
-  handleDisplayCommissions,
   fetchEntry,
+  handleAddReward,
+  handleCancelCommission,
+  handleChooseWinner,
+  handleCommissionDetails,
+  handleCommissionsBack,
+  handleCommissionsDirection,
+  handleCommissionsNext,
+  handleCommissionsPageSelect,
+  handleConfirmEntry,
+  handleConfirmVote,
   handleCreateCommission,
+  handleCreateEntryPage,
+  handleDisplayCommissionDetails,
+  handleDisplayCommissionDetailsById,
+  handleDisplayCommissions,
+  handleDisplayEntries,
+  handleDisplayEntryDetails,
+  handleDisplayUser,
+  handleEntriesBackPage,
+  handleEntriesDirection,
+  handleEntriesNextPage,
+  handleEntriesPageSelect,
+  handleEntriesSort,
+  handleEntryDetails,
   handleEntryIpfs,
   handleIPFSInput,
   handleMinTimeInput,
   handleRewardInput,
-  handleDisplayEntries,
-  handleDisplayEntryDetails,
-  handleDisplayUser,
-  handleCreateEntryPage,
-  handleConfirmEntry,
-  handleViewEntries,
-  handleEntryDetails,
-  handleStartVote,
-  handleVoteAmount,
-  handleConfirmVote,
-  handleCommissionDetails,
-  handleCommissionsDirection,
   handleSortCommissions,
-  handleCommissionsNext,
-  handleCommissionsBack,
-  handleCommissionsPageSelect,
-  handleEntriesSort,
-  handleEntriesPageSelect,
-  handleCancelCommission,
-  handleChooseWinner,
-  handleEntriesBackPage,
-  handleEntriesNextPage,
-  handleEntriesDirection,
-  handleDisplayCommissionDetailsById,
-  handleAddReward,
-  handleTipWinner,
+  handleStartVote,
   handleTipCommissioner,
+  handleTipWinner,
+  handleViewEntries,
+  handleVoteAmount,
 } from '../../utils/terminal/commands'
 
 const bannerText = `\nCOMMISSIONER\ncommissions create help man about profile`

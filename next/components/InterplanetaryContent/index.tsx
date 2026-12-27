@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+
 import { truncateContent } from '../../utils'
 import { readTextFromIpfs } from '../../utils/ipfs/client'
 import TypeOut from '../TypeOut'

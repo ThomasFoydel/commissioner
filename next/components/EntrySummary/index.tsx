@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import InterplanetaryContent from '../InterplanetaryContent'
+
 import { truncate } from '../../utils'
+import InterplanetaryContent from '../InterplanetaryContent'
 import TypeOut from '../TypeOut'
 
 const EntrySummary = ({ entry, authorId }: { entry: Entry; authorId?: string }) => (

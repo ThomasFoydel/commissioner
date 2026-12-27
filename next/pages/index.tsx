@@ -1,7 +1,9 @@
-import React from 'react'
-import { NextPage } from 'next'
-import Typist from 'react-typist'
 import 'react-typist/dist/Typist.css'
+
+import { NextPage } from 'next'
+import React from 'react'
+import Typist from 'react-typist'
+
 import Layout from './layouts/CRT'
 
 const Home = () => {

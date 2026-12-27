@@ -1,4 +1,4 @@
-import { EntryType, CommissionType, UserType, VoteType, ContributionType } from './commission'
+import { CommissionType, ContributionType, EntryType, UserType, VoteType } from './commission'
 
 // Global declaration "namespaces will be included if necessary"
 declare global {

@@ -1,13 +1,14 @@
-import Link from 'next/link'
-import { NextPage } from 'next'
-import React, { useState } from 'react'
 import { useQuery } from '@apollo/client'
+import { NextPage } from 'next'
+import Link from 'next/link'
+import React, { useState } from 'react'
 import { H, Level } from 'react-accessible-headings'
-import CommissionSummary from '../../components/CommissionSummary'
+
 import CommissionSorter from '../../components/CommissionSorter'
+import CommissionSummary from '../../components/CommissionSummary'
 import PageSelector from '../../components/PageSelector'
-import { makeCommissionQuery } from '../../utils/terminal'
 import TypeOut from '../../components/TypeOut'
+import { makeCommissionQuery } from '../../utils/terminal'
 import Layout from '../layouts/CRT'
 
 const Commissions = () => {

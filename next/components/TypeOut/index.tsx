@@ -1,6 +1,7 @@
+import 'react-typist/dist/Typist.css'
+
 import React from 'react'
 import Typist from 'react-typist'
-import 'react-typist/dist/Typist.css'
 
 const TypeOut = ({ children }: { children: React.ReactNode }) => (
   <Typist

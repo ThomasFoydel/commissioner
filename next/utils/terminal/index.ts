@@ -1,11 +1,12 @@
 import { gql } from '@apollo/client'
-import { DocumentNode } from 'graphql'
-import { formatEther } from 'ethers/lib/utils'
+import axios from 'axios'
 import { textLine, textWord } from 'crt-terminal'
+import { formatEther } from 'ethers/lib/utils'
+import { DocumentNode } from 'graphql'
+
+import { client } from '../../apollo/client'
 import { comDetails, userProfileQuery } from '../../apollo/queries'
 import { readTextFromIpfs } from '../ipfs/client'
-import { client } from '../../apollo/client'
-import axios from 'axios'
 
 export const getIpfsText = async (path: string) => {
   try {
@@ -77,14 +78,14 @@ export const makeCommissionString = async (
     Number(timestamp) + Number(minTime) + 172800 < Date.now() / 1000 && active
       ? 'PUBLIC TRIGGER OPEN'
       : Number(timestamp) + Number(minTime) < Date.now() / 1000 && active
-      ? `COMMISSIONER TRIGGER OPEN.\n${timeStringFromSeconds(
-          172800 + Number(timestamp) + Number(minTime) - Date.now() / 1000
-        )} UNTIL PUBLIC TRIGGER.`
-      : `${timeStringFromSeconds(
-          Number(timestamp) + Number(minTime) - Date.now() / 1000
-        )}UNTIL COMMISSIONER TRIGGER OPENS.\n    ${timeStringFromSeconds(
-          172800 + Number(timestamp) + Number(minTime) - Date.now() / 1000
-        )}UNTIL PUBLIC TRIGGER OPENS.`
+        ? `COMMISSIONER TRIGGER OPEN.\n${timeStringFromSeconds(
+            172800 + Number(timestamp) + Number(minTime) - Date.now() / 1000
+          )} UNTIL PUBLIC TRIGGER.`
+        : `${timeStringFromSeconds(
+            Number(timestamp) + Number(minTime) - Date.now() / 1000
+          )}UNTIL COMMISSIONER TRIGGER OPENS.\n    ${timeStringFromSeconds(
+            172800 + Number(timestamp) + Number(minTime) - Date.now() / 1000
+          )}UNTIL PUBLIC TRIGGER OPENS.`
 
   const details = `
     COMMISSIONER: ${commissioner.id}
@@ -95,11 +96,11 @@ export const makeCommissionString = async (
 ${index ? `index ${index}` : ''}
     COMMISION: ${id}
     CREATED: ${creation.toLocaleTimeString()} ${creation.toLocaleDateString()}${
-    includeDetails
-      ? details
-      : `
+      includeDetails
+        ? details
+        : `
     `
-  }REWARD: ${formatEther(reward)} ETH
+    }REWARD: ${formatEther(reward)} ETH
     PROMPT: ${
       !includeDetails && content.length > 140 ? content.slice(0, 140) + '...' : content
     }${winner}${winningEntryData}

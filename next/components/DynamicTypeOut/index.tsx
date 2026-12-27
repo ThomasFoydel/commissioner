@@ -1,4 +1,5 @@
 import React, { ReactNode, useEffect, useState } from 'react'
+
 import TypeOut from '../TypeOut'
 
 const DynamicTypeOut = ({ children }: { children: ReactNode }) => {

@@ -1,26 +1,21 @@
-import { Contract } from 'ethers'
-import { DocumentNode } from 'graphql'
-import { Interface, parseEther } from 'ethers/lib/utils'
 import { JsonRpcSigner } from '@ethersproject/providers'
-import commissionAbi from '../../ethers/ABIs/commissionABI.json'
-import { ErrorResponse, MetaMaskError } from '../../types/error'
-import { uploadTextToIpfs } from '../../ipfs/client'
+import { Contract } from 'ethers'
+import { Interface, parseEther } from 'ethers/lib/utils'
+import { DocumentNode } from 'graphql'
+
 import { client } from '../../../apollo/client'
+import { entryDetails } from '../../../apollo/queries'
 import {
+  commissionOrderFields,
+  commissionsPerPage,
   directions,
   entriesPerPage,
   entrySortFields,
-  commissionsPerPage,
-  commissionOrderFields,
 } from '../../constants'
-import {
-  getUser,
-  getIpfsText,
-  fetchCommission,
-  fetchCommissions,
-  makeCommissionString,
-} from '..'
-import { entryDetails } from '../../../apollo/queries'
+import commissionAbi from '../../ethers/ABIs/commissionABI.json'
+import { uploadTextToIpfs } from '../../ipfs/client'
+import { ErrorResponse, MetaMaskError } from '../../types/error'
+import { fetchCommission, fetchCommissions, getIpfsText, getUser, makeCommissionString } from '..'
 
 export const handleDisplayCommissions = async (
   printLine: Function,
@@ -282,9 +277,9 @@ const processEntry = (entry: Entry, i: number | null) => {
     voters.length > 0
       ? voters.join(',\n            ')
       : voters.length > 40
-      ? voters.slice(0, 40).join(',\n            ') +
-        `\n            and ${voters.length - 40} more...`
-      : 'no voters yet'
+        ? voters.slice(0, 40).join(',\n            ') +
+          `\n            and ${voters.length - 40} more...`
+        : 'no voters yet'
   const displayContent =
     content.length < 120 || i === null ? content.slice(0, 888) : `${content.slice(0, 120)}...`
   const index = typeof i === 'number' ? `\nINDEX ${i + 1}` : ''
