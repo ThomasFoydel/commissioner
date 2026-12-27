@@ -6,19 +6,17 @@
     "test": "test"
   },
   "scripts": {
-    "start": "yarn run start --cwd ./next",
-    "dev": "yarn run dev --cwd ./next",
-    "build": "yarn run build --cwd ./next",
-    "lint": "yarn run lint --cwd ./next",
-    "test": "yarn run jest --cwd ./next",
-    "truffle-test": "cd blockchain; truffle test;",
+    "start": "yarn --cwd next start",
+    "dev": "yarn --cwd next dev",
+    "build": "yarn --cwd next build",
+    "lint": "yarn --cwd next lint",
+    "test": "yarn --cwd blockchain test",
     "console": "cd blockchain; truffle console",
-    "compile": "cd blockchain; truffle compile; yarn run replace-abi",
+    "compile": "yarn --cwd blockchain compile && yarn --cwd blockchain replace-abi",
     "install-subgraph": "yarn install --cwd ./subgraph",
     "install-all": "yarn add -D concurrently; concurrently \"yarn install --cwd ./next\" \"yarn install --cwd ./blockchain\" \"yarn install --cwd ./subgraph\"",
-    "gbuild": "cd subgraph; graph build;",
-    "gcodegen": "cd subgraph; graph codegen;",
-    "gdeploy": "cd subgraph; yarn run deploy;"
+    "gbuild": "yarn --cwd subgraph build",
+    "gcodegen": "yarn --cwd subgraph codegen"
   },
   "author": "Thomas Foydel",
   "license": "MIT",
