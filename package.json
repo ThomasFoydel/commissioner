@@ -9,7 +9,7 @@
     "start": "yarn --cwd next start",
     "dev": "yarn --cwd next dev",
     "build": "yarn --cwd next build",
-    "lint": "yarn --cwd next lint",
+    "lint": "yarn --cwd next lint && yarn lint:repo",
     "test": "yarn --cwd blockchain test",
     "console": "cd blockchain; truffle console",
     "compile": "yarn --cwd blockchain compile && yarn --cwd blockchain replace-abi",
@@ -18,13 +18,18 @@
     "gbuild": "yarn --cwd subgraph build",
     "gcodegen": "yarn --cwd subgraph codegen",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint:repo": "eslint --no-eslintrc --config .eslintrc.repo.json blockchain subgraph"
   },
   "author": "Thomas Foydel",
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {
+    "@typescript-eslint/parser": "5.48.2",
     "concurrently": "^7.6.0",
-    "prettier": "3.6.2"
+    "eslint": "8.8.0",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "prettier": "3.6.2",
+    "typescript": "4.5.5"
   }
 }
