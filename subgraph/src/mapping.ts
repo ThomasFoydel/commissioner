@@ -1,14 +1,15 @@
 import { BigInt } from '@graphprotocol/graph-ts'
-import { User, Commission, Entry, Vote, Contribution } from '../generated/schema'
+
 import {
   CommissionCancelled,
   CommissionCreated,
   EntrySubmitted,
-  VoteSubmitted,
-  WinnerTipped,
-  WinnerChosen,
   RewardAdded,
+  VoteSubmitted,
+  WinnerChosen,
+  WinnerTipped,
 } from '../generated/Factory/Factory'
+import { Commission, Contribution, Entry, User, Vote } from '../generated/schema'
 
 const ZERO = BigInt.fromI32(0)
 const ONE = BigInt.fromI32(1)
