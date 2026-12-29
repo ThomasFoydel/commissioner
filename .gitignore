@@ -48,3 +48,6 @@ subgraph/generated/
 blockchain/build/
 
 /blockchain/.env
+
+# TypeScript incremental build cache
+*.tsbuildinfo

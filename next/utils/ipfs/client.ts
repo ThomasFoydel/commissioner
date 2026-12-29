@@ -9,3 +9,11 @@ export const readTextFromIpfs = async (path: string) => {
   const res = await axios(`/api/ipfs/${path}`)
   return res?.data?.content
 }
+
+export const getIpfsText = async (path: string) => {
+  try {
+    return await readTextFromIpfs(path)
+  } catch (err) {
+    return path
+  }
+}

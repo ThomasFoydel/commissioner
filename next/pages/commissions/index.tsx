@@ -8,7 +8,7 @@ import CommissionSorter from '../../components/CommissionSorter'
 import CommissionSummary from '../../components/CommissionSummary'
 import PageSelector from '../../components/PageSelector'
 import TypeOut from '../../components/TypeOut'
-import { makeCommissionQuery } from '../../utils/terminal'
+import { makeCommissionQuery } from '../../utils/terminal/data/commissions'
 import Layout from '../layouts/CRT'
 
 const Commissions = () => {

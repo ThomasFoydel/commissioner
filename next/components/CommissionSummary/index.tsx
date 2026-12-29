@@ -13,18 +13,7 @@ const CommissionSummary = ({
   commission: Commission
   commissionerId?: string
 }) => {
-  const {
-    id,
-    prompt,
-    active,
-    reward,
-    minTime,
-    timestamp,
-    entryCount,
-    commissioner,
-    winningAuthor,
-    submittedEntries,
-  } = commission
+  const { id, prompt, active, reward, commissioner } = commission
   return (
     <Link href={`/commission/${commission.id}`}>
       <div className="m-2 p-2 crt-border rounded-sm">

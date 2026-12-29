@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
-import { timeStringFromSeconds } from '../../utils/terminal'
+import { timeStringFromSeconds } from '../../utils/time/format'
 
 const CountDown = ({
   endTimestamp,

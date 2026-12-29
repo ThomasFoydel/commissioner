@@ -1,0 +1,249 @@
+import { useEthers } from '@usedapp/core'
+import { useEventQueue } from 'crt-terminal'
+import { Contract } from 'ethers'
+import { Interface } from 'ethers/lib/utils'
+import { useEffect, useState } from 'react'
+
+import Display, { TerminalDisplayProps } from '../../components/TerminalDisplay'
+import useGetConfig from '../../utils/customHooks/useGetConfig'
+import factoryABI from '../../utils/ethers/ABIs/factoryABI.json'
+import {
+  handleDisplayCommissionDetails,
+  handleEntryIpfs,
+  handleIPFSInput,
+} from '../../utils/terminal/commands'
+import { line } from '../../utils/terminal/formatting'
+import { getRouteScreen } from '../../utils/terminal/router/paths'
+import { useTerminalRouter } from '../../utils/terminal/router/useTerminalRouter'
+import { useTerminalCommissionActions } from '../../utils/terminal/useTerminalCommissionActions'
+import { useTerminalNavigationActions } from '../../utils/terminal/useTerminalNavigationActions'
+import { useTerminalPagination } from '../../utils/terminal/useTerminalPagination'
+import { useTerminalRefresh } from '../../utils/terminal/useTerminalRefresh'
+import { useTerminalRouteRenderer } from '../../utils/terminal/useTerminalRouteRenderer'
+import { useTerminalWorkflow } from '../../utils/terminal/useTerminalWorkflow'
+
+const Terminal = () => {
+  const eventQueue = useEventQueue()
+  const router = useTerminalRouter()
+  const [commissionsDisplayed, setCommissionsDisplayed] = useState<Commission[]>()
+  const [displayedEntries, setDisplayedEntries] = useState<Entry[]>()
+  const [selectedCommission, setSelectedCommission] = useState<Commission>()
+  const [selectedEntry, setSelectedEntry] = useState<Entry>()
+  const { print, clear, loading } = eventQueue.handlers
+  const [selectedUser, setSelectedUser] = useState<User | null>()
+
+  const printLine = (content: string) => print([line(content)])
+
+  useEffect(() => {
+    document.getElementById('crt-command-line-input')?.setAttribute('autocomplete', 'off')
+  }, [])
+
+  const config = useGetConfig()
+  const { account, library } = useEthers()
+  const signer = library && account ? library.getSigner(String(account)) : null
+  const factoryInterface = new Interface(factoryABI)
+  const factoryContract =
+    signer && config.factoryAddress
+      ? new Contract(config.factoryAddress, factoryInterface, signer)
+      : null
+
+  const stateVals = {
+    account,
+    selectedUser,
+    route: router.current.name,
+    routeHistory: router.history.map((route) => route.name).join(' > '),
+    selectedCommission,
+    selectedEntry: selectedEntry?.id,
+  }
+  const printState = () => {
+    for (const [key, value] of Object.entries(stateVals)) {
+      const displayValue =
+        value && typeof value === 'object' && 'id' in value ? value.id : (value ?? 'undefined')
+      printLine(`${key}: ${displayValue}`)
+    }
+  }
+
+  const homePage = () => router.home()
+  const displayPage = getRouteScreen(router.current)
+
+  useTerminalRouteRenderer({
+    route: router.current,
+    ready: router.ready,
+    account,
+    printLine,
+    clear,
+    loading,
+    setCommissionsDisplayed,
+    setDisplayedEntries,
+    setSelectedCommission,
+    setSelectedEntry,
+    setSelectedUser,
+    displayCommissionDetails: (commission, isCurrent) =>
+      handleDisplayCommissionDetails(printLine, loading, commission, account, isCurrent),
+  })
+
+  const returnToPreviousPage = () => {
+    if (router.current.name === 'workflow' && router.current.workflow === 'vote-confirm') {
+      if (selectedEntry) refetchAndDisplayEntryDetails(false)
+      if (selectedEntry) router.navigate({ name: 'entry', entryId: selectedEntry.id })
+      return
+    }
+    if (router.current.name === 'workflow' && router.current.workflow === 'entry-confirm')
+      return createEntryPage()
+    router.back()
+  }
+
+  const displayCommissionDetails = (com: Commission) =>
+    handleDisplayCommissionDetails(printLine, loading, com, account)
+
+  const {
+    displayCommissionDetailsById,
+    viewEntries,
+    entryDetails,
+    commissionDetails,
+    displayUserProfile,
+    viewEntryAuthor,
+    displayUserCommissions,
+  } = useTerminalNavigationActions({
+    route: router.current,
+    account,
+    selectedCommission,
+    selectedEntry,
+    selectedUser,
+    commissionsDisplayed,
+    displayedEntries,
+    printLine,
+    loading,
+    clear,
+    setSelectedCommission,
+    setSelectedEntry,
+    setSelectedUser,
+    navigate: router.navigate,
+    displayCommissionDetails,
+  })
+
+  const { refetchAndDisplayEntryDetails, refetchAndDisplayCommission } = useTerminalRefresh({
+    selectedCommission,
+    selectedEntry,
+    displayedEntries,
+    setDisplayedEntries,
+    setSelectedEntry,
+    setSelectedCommission,
+    setCommissionsDisplayed,
+    clear,
+    printLine,
+    displayCommissionDetails,
+  })
+
+  const {
+    setPromptPath,
+    setEntryPath,
+    navigateWorkflow,
+    startVote,
+    voteAmountInput,
+    confirmVoteInput,
+    createEntryPage,
+    confirmEntry,
+    handleCommissionInput,
+    handleReward,
+    handleMinTime,
+  } = useTerminalWorkflow({
+    route: router.current,
+    selectedCommissionId: selectedCommission?.id,
+    selectedEntryId: selectedEntry?.id,
+    selectedEntry,
+    selectedCommission,
+    account,
+    signer,
+    navigate: router.navigate,
+    printLine,
+    loading,
+    refetchAndDisplayEntryDetails,
+    refetchAndDisplayCommission,
+    clear,
+    factoryContract,
+    isConnected: Boolean(library),
+    home: router.home,
+    displayCommissionDetailsById,
+  })
+
+  const {
+    sortCommissions,
+    commissionsDirection,
+    commissionsNext,
+    commissionsBack,
+    commissionsPageSelect,
+    entriesSort,
+    entriesDirection,
+    entriesNextPage,
+    entriesBackPage,
+    entriesPageSelect,
+  } = useTerminalPagination({
+    route: router.current,
+    selectedCommissionId: selectedCommission?.id,
+    navigate: router.navigate,
+    printLine,
+  })
+
+  const { cancelCommission, chooseWinner, addReward, tipWinner, tipCommissioner } =
+    useTerminalCommissionActions({
+      account,
+      selectedCommission,
+      signer,
+      printLine,
+      loading,
+      refetchAndDisplayCommission,
+    })
+
+  const terminalDisplayProps: TerminalDisplayProps = {
+    eventQueue,
+    homePage,
+    printLine,
+    returnToPreviousPage,
+    page: displayPage,
+    route: router.current,
+    printState,
+    stateVals,
+    clear,
+    commissionDetails,
+    navigateWorkflow: navigateWorkflow,
+    setPromptPath,
+    loading,
+    handleReward,
+    handleMinTime,
+    handleCommissionInput,
+    createEntryPage,
+    setEntryPath,
+    confirmEntry,
+    viewEntries,
+    entryDetails,
+    startVote,
+    voteAmountInput,
+    confirmVoteInput,
+    sortCommissions,
+    commissionsDirection,
+    commissionsNext,
+    commissionsBack,
+    commissionsPageSelect,
+    cancelCommission,
+    chooseWinner,
+    entriesSort,
+    entriesDirection,
+    entriesNextPage,
+    entriesBackPage,
+    entriesPageSelect,
+    displayUserProfile,
+    handleIPFSInput,
+    handleEntryIpfs,
+    displayCommissionDetailsById,
+    displayUserCommissions,
+    addReward,
+    tipWinner,
+    tipCommissioner,
+    viewEntryAuthor,
+  }
+
+  return <Display props={terminalDisplayProps} />
+}
+
+export default Terminal
