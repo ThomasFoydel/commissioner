@@ -1,0 +1,51 @@
+import { TerminalCommand } from '../commandTypes'
+import { aboutMessage, manualMessage } from '../messages'
+
+export const globalCommands: TerminalCommand[] = [
+  {
+    name: 'commissions',
+    description: 'View all commissions',
+    execute: async (_command, context) => {
+      await context.commissionsPageSelect(0)
+    },
+  },
+  {
+    name: 'profile',
+    description: 'View a user profile',
+    acceptsArgs: true,
+    execute: async (command, context) => {
+      await context.displayUserProfile(command.args[0])
+    },
+  },
+  {
+    name: 'home',
+    description: 'Return to the home screen',
+    execute: (_command, context) => context.homePage(),
+  },
+  {
+    name: 'return',
+    description: 'Return to the previous screen',
+    execute: (_command, context) => context.returnToPreviousPage(),
+  },
+  {
+    name: 'clear',
+    aliases: ['c'],
+    description: 'Clear the terminal',
+    execute: (_command, context) => context.clear(),
+  },
+  {
+    name: 'current page',
+    description: 'Show the current terminal page',
+    execute: (_command, context) => context.printLine(context.page),
+  },
+  {
+    name: 'about',
+    description: 'Show information about Commissioner',
+    execute: (_command, context) => context.printLine(aboutMessage),
+  },
+  {
+    name: 'man',
+    description: 'Show the terminal manual',
+    execute: (_command, context) => context.printLine(manualMessage),
+  },
+]
