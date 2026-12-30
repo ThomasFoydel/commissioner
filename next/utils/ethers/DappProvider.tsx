@@ -1,5 +1,5 @@
 import { DAppProvider } from '@usedapp/core'
-import React, { FC, PropsWithChildren } from 'react'
+import React, { PropsWithChildren } from 'react'
 
 const sepolia = {
   chainId: 11155111,
@@ -19,7 +19,7 @@ const config = {
   networks: [sepolia],
 }
 
-const DappProvider: FC = ({ children }: PropsWithChildren<{}>) => (
+const DappProvider = ({ children }: PropsWithChildren) => (
   <DAppProvider config={config}>{children}</DAppProvider>
 )
 
