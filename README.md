@@ -1,35 +1,137 @@
-# COMMISSIONER
+# Commissioner
+
+Commissioner is a decentralized platform for commissioning, submitting, and evaluating written content. Users create commissions with rewards, submit entries, contribute rewards, and vote for entries they find valuable.
+
+**Live application:** [commissioner.vercel.app](https://commissioner.vercel.app/)
 
 <a href="https://commissioner.vercel.app/">
-<img src="./next/public/preview.png" alt="preview of the commissions page">
+  <img src="./next/public/preview.png" alt="Commissioner application preview">
 </a>
 
-## Commissioner is a decentralized, censorship-resistant platform.
+## Features
 
-Check out the live app at <a href="https://commissioner.vercel.app/">https://commissioner.vercel.app/</a>
+- Create writing commissions with an initial reward and minimum duration.
+- Submit entries to open commissions.
+- Contribute additional rewards to commissions.
+- Vote for entries using cryptocurrency.
+- Distribute rewards to winning entry authors through the commission contract.
+- Tip winning authors.
+- Browse user profiles, commissions, entries, and voting activity.
+- Store commission prompts and entry content on IPFS, with their content identifiers recorded on-chain.
+- Query indexed blockchain activity through a GraphQL subgraph.
+- Navigate and interact with the application through its terminal interface.
 
-- Commissioner is built with Solidity, TypeScript, React, NextJs, and AssemblyScript.
-- You must connect MetaMask to use Commissioner.
-- It uses IPFS to store commission prompts and entry content.
-- Once uploaded to IPFS, the prompt/content cannot be tampered with.
-- The IPFS hash for the prompt/content is stored on the blockchain.
-- Users may create commissions for written content.
-- The topic can be anything.
-- Subject matter could be journalistic, scientific, political, economic, artistic. Anything.
-- Commissions can be created with an initial reward from the commissioner.
-- Other users can also contribute reward to valuable commissions.
-- Users may also submit entries to the commission in hopes of winning.
-- Users may also vote for entries they think are valuable.
-- When an entry receives votes, the value goes to their wallet address.
-- 1% is taken from votes and added to the total reward.
-- 1% is taken for the Commissioner system.
-- Once the commission is over, the winning entry will be displayed with it, and users can tip the winner.
-- When the commission is created, the commissioner sets a minimum number of days on it.
-- Once the minimum number of days has been reached, the commissioner can trigger the end of the commission
-- Ending a commission sends the reward to the entry author with the most votes.
-- A commissioner is incentivized to do this by a small kickback.
-- After another 2 days, any user can call in to trigger the end of the commission
-- In this case, that user gets the kickback.
-- All of these actions are indexed by the subgraph, and easily queried through graphql.
-- Users profiles contain the commissions and entries they have made, the votes they have contributed, the votes they have earned, and the commissions they have won.
-- In short: Say anything, and let the market decide.
+## Technology
+
+| Layer                | Technologies                 |
+| -------------------- | ---------------------------- |
+| Frontend             | Next.js, React, TypeScript   |
+| Smart contracts      | Solidity, Truffle, ethers.js |
+| Blockchain           | Ethereum Sepolia             |
+| Content storage      | IPFS, Filebase               |
+| Indexing and queries | The Graph, GraphQL, Goldsky  |
+| Deployment           | Vercel, Goldsky              |
+
+## Repository structure
+
+    .
+    ├── blockchain/     # Solidity contracts, Truffle configuration, and tests
+    ├── next/           # Next.js frontend and API routes
+    └── subgraph/       # GraphQL schema, mappings, and configuration
+
+## Prerequisites
+
+- Node.js and Corepack
+- Yarn
+- MetaMask or another compatible Ethereum wallet
+- An Ethereum Sepolia RPC endpoint for blockchain development
+- A Filebase API token for IPFS uploads
+- A funded Sepolia account for deploying contracts or submitting transactions
+
+## Getting started
+
+Install dependencies:
+
+    corepack yarn install
+    corepack yarn --cwd next install
+    corepack yarn --cwd blockchain install
+    corepack yarn --cwd subgraph install
+
+### Environment variables
+
+Create `next/.env`:
+
+    FILEBASE_TOKEN=your_filebase_token
+
+Create `blockchain/.env` for Sepolia contract deployment:
+
+    SEPOLIA_RPC_URL=your_sepolia_rpc_url
+    PRIVATE_KEY=your_deployment_wallet_private_key
+
+These files contain secrets. Do not commit them or expose private keys in frontend code.
+
+The frontend uses the Filebase token for server-side IPFS uploads. The blockchain configuration requires both Sepolia variables when using the Sepolia network.
+
+### Run the frontend
+
+From the repository root:
+
+    corepack yarn dev
+
+The development server runs at [http://localhost:3000](http://localhost:3000).
+
+### Build and run in production mode
+
+    NODE_OPTIONS=--no-experimental-require-module corepack yarn build
+    corepack yarn start
+
+## Development commands
+
+Run commands from the repository root unless otherwise specified.
+
+| Command                      | Description                                   |
+| ---------------------------- | --------------------------------------------- |
+| `corepack yarn dev`          | Start the frontend development server         |
+| `corepack yarn build`        | Build the frontend                            |
+| `corepack yarn start`        | Start the production frontend server          |
+| `corepack yarn lint`         | Run frontend and repository lint checks       |
+| `corepack yarn format`       | Format project files                          |
+| `corepack yarn format:check` | Check formatting                              |
+| `corepack yarn test`         | Run blockchain tests                          |
+| `corepack yarn compile`      | Compile contracts and update the frontend ABI |
+| `corepack yarn gcodegen`     | Generate subgraph types                       |
+| `corepack yarn gbuild`       | Build the subgraph                            |
+
+## Smart contracts
+
+The contracts live in `blockchain/`. Compile them with:
+
+    corepack yarn compile
+
+Run contract tests with:
+
+    corepack yarn test
+
+The Truffle configuration uses Solidity 0.8.4 and targets Sepolia (chain ID `11155111`).
+
+## Subgraph
+
+The subgraph lives in `subgraph/`. Generate types and build it with:
+
+    corepack yarn gcodegen
+    corepack yarn gbuild
+
+Deployment is configured through the Goldsky CLI. The subgraph package includes a deployment script and requires the appropriate Goldsky CLI installation and account access.
+
+## Contributing
+
+1. Create a feature branch.
+2. Make focused changes and add or update tests where appropriate.
+3. Run the relevant lint, formatting, type-checking, build, and test commands.
+4. Open a pull request for review.
+
+Do not commit secrets, credentials, or local environment files.
+
+## License
+
+The root project is licensed under the MIT License.

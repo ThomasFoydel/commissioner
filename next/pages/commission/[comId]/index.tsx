@@ -88,7 +88,7 @@ const CommissionDetails = () => {
   useEffect(() => {
     setPublicTriggerOpen(active && secondsLeftUntilPublicTriggerOpens <= 0)
     setCommissionerTriggerOpen(active && secondsLeftUntilComTrigger <= 0)
-  }, [commission])
+  }, [active, secondsLeftUntilPublicTriggerOpens, secondsLeftUntilComTrigger])
 
   if (!loading && data?.commission === undefined) {
     return <TypeOut>COMMISSION {comId} NOT FOUND</TypeOut>
