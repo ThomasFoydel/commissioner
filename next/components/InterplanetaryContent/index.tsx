@@ -23,7 +23,7 @@ const InterplanetaryContent = ({ path, maxChars }: { path: string; maxChars?: nu
     return () => {
       mounted = false
     }
-  }, [path])
+  }, [path, maxChars])
 
   if (!content) return <></>
 

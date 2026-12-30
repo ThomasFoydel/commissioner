@@ -9,19 +9,23 @@ const CountDown = ({
   endTimestamp: number
   onCompletion: Function
 }) => {
-  const [secondsLeft, setSecondsLeft] = useState(
-    Date.now() / 1000 - endTimestamp > 0 ? Date.now() / 1000 - endTimestamp : 0
+  const [secondsLeft, setSecondsLeft] = useState(() =>
+    Math.max(endTimestamp - Date.now() / 1000, 0)
   )
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const timeLeft = endTimestamp - Date.now() / 1000 > 0 ? endTimestamp - Date.now() / 1000 : 0
+      const timeLeft = Math.max(endTimestamp - Date.now() / 1000, 0)
       setSecondsLeft(timeLeft)
 
-      if (timeLeft <= 0) onCompletion(true)
+      if (timeLeft <= 0) {
+        clearInterval(interval)
+        onCompletion(true)
+      }
     }, 1000)
+
     return () => clearInterval(interval)
-  }, [])
+  }, [endTimestamp, onCompletion])
 
   return <span>{timeStringFromSeconds(secondsLeft)}</span>
 }

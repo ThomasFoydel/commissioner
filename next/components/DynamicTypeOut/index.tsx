@@ -1,19 +1,21 @@
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { ReactNode, useEffect, useRef, useState } from 'react'
 
 import TypeOut from '../TypeOut'
 
 const DynamicTypeOut = ({ children }: { children: ReactNode }) => {
   const [content, setContent] = useState(children)
+  const latestChildren = useRef(children)
+  latestChildren.current = children
   const [needsUpdate, setNeedsUpdate] = useState(false)
 
   useEffect(() => {
     if (JSON.stringify(children) !== JSON.stringify(content)) {
       setNeedsUpdate(true)
     }
-  }, [children])
+  }, [children, content])
 
   useEffect(() => {
-    setContent(children)
+    setContent(latestChildren.current)
     setNeedsUpdate(false)
   }, [needsUpdate])
 
