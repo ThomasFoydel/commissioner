@@ -14,11 +14,28 @@ a {
 }
 
 html {
+  background: #303330;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   font-family: 'Courier New', courier, monospace;
   text-shadow:
     0 0 1.1428571429rem #d0fc7e,
     0 0 1.7142857143rem #d0fc7e;
   color: #d0fc7e;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+#__next {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .crt-border {
@@ -40,36 +57,53 @@ html {
   color: #d0fc7e;
   position: relative;
   margin: 0;
-  padding: 2rem;
-  padding-bottom: 4rem;
+  padding: 0;
   display: block;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
   box-sizing: border-box;
-  width: 100vw;
-  height: calc(100vh - 30px);
-  max-height: calc(100vh - 30px);
-  overflow-y: scroll;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
   background: radial-gradient(50% 50% at 50% 50%, #354228 0, #0f140a 100%);
-  border: 1.1428571429rem solid #111010;
+  border: calc(1.75rem + 2px) solid #111010;
   border-radius: 3.4285714286rem;
-  box-shadow:
-    0 0 2.8571428571rem #252925,
-    inset 0 0 2rem 1.4285714286rem #000;
+  box-shadow: 0 0 2.8571428571rem #252925;
   -webkit-font-smoothing: antialiased;
   -ms-overflow-style: none;
   scrollbar-width: none;
-  overflow-y: scroll;
 }
+
+.crt-graphical {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
 .crt::-webkit-scrollbar {
   display: none;
 }
 
+.crt [class*='terminal-module_overflowContainer']::-webkit-scrollbar-track {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.crt [class*='terminal-module_terminal'] {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  padding-right: 1.35rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .pixels {
-  position: fixed;
+  position: absolute;
   z-index: 2;
-  right: 0;
-  left: 1.1428571429rem;
-  bottom: 1.1428571429rem;
+  inset: 1.5rem;
   display: block;
   pointer-events: none;
   background:
@@ -79,7 +113,199 @@ html {
   background-size:
     100% 0.2142857143rem,
     0.2857142857rem 100%;
-  height: calc(100vh - 30px - 2.2857142858rem);
-  width: calc(100vw - 2.2857142858rem);
-  border-radius: 3.4285714286rem;
+  border-radius: 2.2rem;
+}
+
+/* Heft UI rocker switch, adapted for the CRT display mode control. */
+/* Realistic red rocker switch, adapted from Yoav Kadosh's CSS switch. */
+.display-mode-switch {
+  --switch-red: #f01824;
+  --switch-orange: #ff6a00;
+  --switch-pivot: 4px;
+  --switch-rotation: 18deg;
+
+  position: fixed;
+  z-index: 30;
+  right: 6rem;
+  bottom: 0.65rem;
+  display: block;
+  width: 32px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 2px solid #080908;
+  border-radius: 3px;
+  background: #080908;
+  box-shadow:
+    inset 0 1px 2px #514e50,
+    inset 0 -1px 2px #050505;
+  perspective: 500px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.display-mode-switch:focus-visible {
+  outline: 2px solid #ff9a43;
+  outline-offset: 5px;
+}
+
+.display-mode-switch,
+.display-mode-switch * {
+  box-sizing: border-box;
+}
+
+.display-mode-switch .button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #a90013 0%, #79000b 35%, #79000b 70%, #a90013 100%);
+  background-repeat: no-repeat;
+  transform: translateZ(var(--switch-pivot)) rotateY(calc(-1 * var(--switch-rotation)));
+  transform-origin: center center calc(-1 * var(--switch-pivot));
+  transform-style: preserve-3d;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 300ms ease;
+}
+
+.display-mode-switch .button::before,
+.display-mode-switch .button::after {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  content: '';
+  background: linear-gradient(180deg, #85000d, #390006);
+}
+
+.display-mode-switch .button::before {
+  left: 0;
+  transform: translateX(-4px) rotateY(-90deg);
+  transform-origin: right center;
+}
+
+.display-mode-switch .button::after {
+  right: 0;
+  transform: translateX(4px) rotateY(90deg);
+  transform-origin: left center;
+}
+
+.display-mode-switch .light,
+.display-mode-switch .dots,
+.display-mode-switch .shine,
+.display-mode-switch .shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.display-mode-switch .light {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #ffca66 0%,
+    var(--switch-orange) 28%,
+    var(--switch-red) 52%,
+    transparent 76%
+  );
+  filter: blur(2px);
+  transition: opacity 250ms ease;
+}
+
+.display-mode-switch .dots {
+  background-image: radial-gradient(rgb(60 0 0 / 0.42) 1px, transparent 1.5px);
+  background-size: 6px 6px;
+  opacity: 0.35;
+}
+
+.display-mode-switch .shine {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.7), transparent 4%) center / 97% 97%,
+    linear-gradient(
+        rgb(255 255 255 / 0.3),
+        transparent 45%,
+        transparent 75%,
+        rgb(255 255 255 / 0.25)
+      )
+      center / 97% 97%;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+}
+
+.display-mode-switch .shadow {
+  background: linear-gradient(transparent 75%, rgb(0 0 0 / 0.2));
+  transition: opacity 300ms ease;
+}
+
+.display-mode-switch[aria-checked='true'] .button {
+  transform: translateZ(var(--switch-pivot)) rotateY(var(--switch-rotation));
+  box-shadow: 0 0 5px 1px rgb(255 75 0 / 0.3);
+}
+
+.display-mode-switch[aria-checked='true'] .light {
+  opacity: 0.95;
+  animation: switch-flicker 2.8s infinite;
+}
+
+.display-mode-switch[aria-checked='true'] .shine {
+  opacity: 0.75;
+}
+
+.display-mode-switch[aria-checked='true'] .shadow {
+  opacity: 0.25;
+}
+
+@keyframes switch-flicker {
+  0%,
+  94%,
+  100% {
+    opacity: 0.95;
+  }
+  95% {
+    opacity: 0.72;
+  }
+  97% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0.82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display-mode-switch .button,
+  .display-mode-switch .light,
+  .display-mode-switch .shine,
+  .display-mode-switch .shadow {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .display-mode-switch {
+    right: 4rem;
+    bottom: 0.35rem;
+  }
+}
+
+.crt .Toastify__toast-container {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: min(24rem, calc(100% - 3rem));
+  z-index: 3;
+}
+
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 1.5rem 1rem rgba(0, 0, 0, 0.9);
 }

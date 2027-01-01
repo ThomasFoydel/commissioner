@@ -224,7 +224,7 @@ export const makeUserEntriesQuery = (
   perPage: number
 ) => {
   const noOrder = order === 'none'
-  const orderField = order === 'created' ? 'timestamp' : order
+  const orderField = order === 'created' ? 'timestamp' : order === 'vote' ? 'voteAmount' : order
   const orderText = noOrder ? '' : `orderBy: ${orderField}, orderDirection: ${direction},`
   const paginationText = `skip: ${perPage * page}, first: ${perPage}`
   const args = `(where: { author: $userId }, ${orderText}${paginationText})`
@@ -244,7 +244,7 @@ export const makeCommissionEntriesQuery = (
   perPage: number
 ) => {
   const noOrder = order === 'none'
-  const orderField = order === 'created' ? 'timestamp' : order
+  const orderField = order === 'created' ? 'timestamp' : order === 'vote' ? 'voteAmount' : order
   const orderText = noOrder ? '' : `orderBy: ${orderField}, orderDirection: ${direction},`
   const paginationText = `skip: ${perPage * page}, first: ${perPage}`
   const args = `(where: { commission: $comId }, ${orderText}${paginationText})`

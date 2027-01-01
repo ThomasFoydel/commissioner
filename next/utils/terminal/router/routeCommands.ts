@@ -29,10 +29,11 @@ export const routeCommandRegistry: RouteCommandRegistry = {
 }
 
 const routeHelp: Record<TerminalRouteKey, string> = {
-  home: 'commissions, create, profile, help, man, about',
-  commissions: 'next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+  home: 'Available commands: commissions, create, profile, help, man, about',
+  commissions:
+    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
   'user-commissions':
-    'next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
   commission:
     'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, return',
   entries:

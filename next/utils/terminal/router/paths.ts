@@ -3,10 +3,11 @@ import { TerminalRoute } from './types'
 const pagePath = (page?: number) =>
   `/page/${Number.isSafeInteger(page) && Number(page) > 0 ? page : 1}`
 
-const withSort = (path: string, route: { sort?: string; direction?: string }) => {
+const withSort = (path: string, route: { sort?: string; direction?: string; perPage?: number }) => {
   const params = new URLSearchParams()
   if (route.sort) params.set('sort', route.sort)
   if (route.direction) params.set('direction', route.direction)
+  if (route.perPage && route.perPage !== 5) params.set('perPage', String(route.perPage))
   const query = params.toString()
   return query ? `${path}?${query}` : path
 }
@@ -92,11 +93,15 @@ export const pathToRoute = (url: string): TerminalRoute | null => {
     const page = Number(value)
     return Number.isSafeInteger(page) ? page : null
   }
-  const listOptions = (page: number) => ({
-    page,
-    sort: params.get('sort') || undefined,
-    direction: params.get('direction') || undefined,
-  })
+  const listOptions = (page: number) => {
+    const perPage = Number(params.get('perPage'))
+    return {
+      page,
+      sort: params.get('sort') || undefined,
+      direction: params.get('direction') || undefined,
+      perPage: [5, 10, 20].includes(perPage) ? perPage : undefined,
+    }
+  }
 
   if (parts.length === 1) return { name: 'home' }
 
