@@ -1,5 +1,5 @@
 import { TerminalCommand } from '../commandTypes'
-import { aboutMessage, manualMessage } from '../messages'
+import { aboutMessage } from '../messages'
 
 export const globalCommands: TerminalCommand[] = [
   {
@@ -85,10 +85,5 @@ export const globalCommands: TerminalCommand[] = [
     name: 'about',
     description: 'Show information about Commissioner',
     execute: (_command, context) => context.printLine(aboutMessage),
-  },
-  {
-    name: 'man',
-    description: 'Show the terminal manual',
-    execute: (_command, context) => context.printLine(manualMessage),
   },
 ]

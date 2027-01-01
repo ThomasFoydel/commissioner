@@ -2,11 +2,11 @@ import { createCommandRegistry, dispatchCommand } from './commandRegistry'
 import { globalCommands } from './commands/global'
 import { handleWorkflowCommand } from './commands/routes/workflows'
 import { TerminalCommandContext } from './commandTypes'
-import { getRouteCommands, getRouteHelp, routeCommandRegistry } from './router/routeCommands'
+import { getRouteCommands, routeCommandRegistry } from './router/routeCommands'
 const globalCommandRegistry = createCommandRegistry(globalCommands)
 
 export const dispatchTerminalCommand = async (command: string, context: TerminalCommandContext) => {
-  const { page, printLine, printState, stateVals, route } = context
+  const { printLine, printState, stateVals, route } = context
   const commands = context.canGoForward
     ? globalCommandRegistry
     : Object.fromEntries(
@@ -36,12 +36,6 @@ export const dispatchTerminalCommand = async (command: string, context: Terminal
     return
   }
 
-  if (normalized === 'commands' || normalized === 'help') {
-    printLine(
-      `${page} page commands: ${getRouteHelp(route, stateVals.account as string | undefined, stateVals.selectedCommission)}${context.canGoForward ? ', forward' : ''}`
-    )
-    return
-  }
   if (normalized.startsWith('state')) {
     const field = command.split('state ')[1]
     if (!field) {

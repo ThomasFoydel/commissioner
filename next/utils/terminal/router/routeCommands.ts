@@ -28,22 +28,6 @@ export const routeCommandRegistry: RouteCommandRegistry = {
   commission: profileCommands.filter((command) => command.name === 'view commissioner'),
 }
 
-const routeHelp: Record<TerminalRouteKey, string> = {
-  home: 'commands: commissions, create, user (address), entry (id), help, man, about',
-  commissions:
-    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return',
-  'user-commissions':
-    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return',
-  commission:
-    'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, ipfs, return',
-  entries:
-    'next, previous, sort (field), direction (asc/desc), page (page#), create entry, entry details (index#), return',
-  entry: 'vote, view author, ipfs, return',
-  profile: 'user commissions, user entries, return',
-  'user-entries': 'next, previous, sort (field), direction (asc/desc), page (page#), return',
-  workflow: 'enter the requested value, return',
-}
-
 export const getRouteKey = (route: TerminalRoute): TerminalRouteKey => {
   if (route.name === 'commissions' && route.userId) return 'user-commissions'
   return route.name
@@ -53,19 +37,3 @@ export const getRouteCommands = (
   route: TerminalRoute,
   registry: RouteCommandRegistry
 ): TerminalCommand[] => registry[getRouteKey(route)] || []
-
-export const getRouteHelp = (
-  route: TerminalRoute,
-  account?: string,
-  selectedCommission?: Commission
-): string => {
-  const help = routeHelp[getRouteKey(route)]
-  if (
-    route.name !== 'commission' ||
-    !account ||
-    selectedCommission?.commissioner.id !== account.toLowerCase()
-  ) {
-    return help
-  }
-  return help.replace('create entry, ', '')
-}
