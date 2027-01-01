@@ -19,6 +19,26 @@ export const globalCommands: TerminalCommand[] = [
     },
   },
   {
+    name: 'user',
+    description: 'View a user profile by address',
+    acceptsArgs: true,
+    execute: async (command, context) => {
+      const target = command.args[0]
+      if (!target) return context.printLine('user address required')
+      if (target.toLowerCase() === 'commissions') {
+        const user = context.stateVals.selectedUser
+        if (user) await context.displayUserCommissions(user)
+        else context.printLine('no user selected')
+        return
+      }
+      if (target.toLowerCase() === 'entries') {
+        await context.viewEntries()
+        return
+      }
+      await context.displayUserProfile(target)
+    },
+  },
+  {
     name: 'profile',
     description: 'View a user profile',
     acceptsArgs: true,
