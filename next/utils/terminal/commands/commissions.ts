@@ -49,7 +49,7 @@ export const handleDisplayCommissionDetails = async (
     const characters = await makeCommissionString(commission, null, true)
     if (!isCurrent()) return
 
-    printLine('COMMISSION DETAILS')
+    printLine('\nCOMMISSION DETAILS')
     printLine('')
     printLine(characters)
     printLine('')

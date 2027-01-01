@@ -10,6 +10,15 @@ export const globalCommands: TerminalCommand[] = [
     },
   },
   {
+    name: 'commission',
+    description: 'Open a commission by ID',
+    acceptsArgs: true,
+    execute: async (command, context) => {
+      if (!command.args[0]) return context.printLine('commission ID required')
+      await context.displayCommissionDetailsById(command.args[0])
+    },
+  },
+  {
     name: 'profile',
     description: 'View a user profile',
     acceptsArgs: true,
