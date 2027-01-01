@@ -1,11 +1,32 @@
 export type TerminalRoute =
   | { name: 'home' }
-  | { name: 'commissions'; userId?: string; page?: number; sort?: string; direction?: string }
+  | {
+      name: 'commissions'
+      userId?: string
+      page?: number
+      sort?: string
+      direction?: string
+      perPage?: number
+    }
   | { name: 'commission'; commissionId: string }
-  | { name: 'entries'; commissionId: string; page?: number; sort?: string; direction?: string }
+  | {
+      name: 'entries'
+      commissionId: string
+      page?: number
+      sort?: string
+      direction?: string
+      perPage?: number
+    }
   | { name: 'entry'; entryId: string }
   | { name: 'profile'; userId: string }
-  | { name: 'user-entries'; userId: string; page?: number; sort?: string; direction?: string }
+  | {
+      name: 'user-entries'
+      userId: string
+      page?: number
+      sort?: string
+      direction?: string
+      perPage?: number
+    }
   | {
       name: 'workflow'
       workflow:

@@ -11,7 +11,6 @@ const Header = () => {
     { path: '/about', label: 'about' },
     { path: '/commissions', label: 'commissions' },
     { path: `/user/${account?.toLowerCase()}`, label: 'profile', hide: !account },
-    { path: '/terminal', label: 'terminal' },
   ]
 
   const router = useRouter()

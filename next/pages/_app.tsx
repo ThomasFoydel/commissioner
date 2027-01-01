@@ -9,7 +9,6 @@ import { ThemeProvider } from 'next-themes'
 import { ReactNode } from 'react'
 
 import { client } from '../apollo/client'
-import Header from '../components/Header'
 import NetworkErrorDisplay from '../components/NetworkErrorDisplay'
 import DappProvider from '../utils/ethers/DappProvider'
 
@@ -61,7 +60,6 @@ const MyApp: NextComponentType<AppContext, AppInitialProps, AppLayoutProps> = ({
             />
             <meta property="twitter:image" content="https://commissioner.vercel.app/preview.png" />
           </Head>
-          <Header />
           {getLayout(<AnyComponent {...pageProps} />)}
         </DappProvider>
       </ApolloProvider>

@@ -1,6 +1,7 @@
 import React, { ChangeEvent } from 'react'
 
 const orderOptions = [
+  { value: 'none', label: 'none' },
   { value: 'reward', label: 'reward' },
   { value: 'entryCount', label: 'entry count' },
   { value: 'created', label: 'created' },
@@ -20,10 +21,16 @@ const CommissionSorter = ({
   onOrderChange,
   onDirectionChange,
   onPerPageChange,
+  order,
+  direction,
+  perPage,
 }: {
   onOrderChange: Function
   onDirectionChange: Function
   onPerPageChange: Function
+  order: string
+  direction: string
+  perPage: number
 }) => {
   const handleOrder = (e: ChangeEvent<HTMLSelectElement>) => onOrderChange(e.target.value)
   const handleDirection = (e: ChangeEvent<HTMLSelectElement>) => onDirectionChange(e.target.value)
@@ -31,21 +38,33 @@ const CommissionSorter = ({
 
   return (
     <div>
-      <select className="select mx-1 my-1 w-full sm:my-0 sm:w-auto" onChange={handleOrder}>
+      <select
+        className="select mx-1 my-1 w-full sm:my-0 sm:w-auto"
+        value={order}
+        onChange={handleOrder}
+      >
         {orderOptions.map(({ value, label }) => (
           <option value={value} key={value}>
             {label}
           </option>
         ))}
       </select>
-      <select className="select mx-1 my-1 w-full sm:my-0 sm:w-auto" onChange={handleDirection}>
+      <select
+        className="select mx-1 my-1 w-full sm:my-0 sm:w-auto"
+        value={direction}
+        onChange={handleDirection}
+      >
         {directionOptions.map(({ value, label }) => (
           <option value={value} key={value}>
             {label}
           </option>
         ))}
       </select>
-      <select className="select mx-1 my-1 w-full sm:my-0 sm:w-auto" onChange={handlePerPage}>
+      <select
+        className="select mx-1 my-1 w-full sm:my-0 sm:w-auto"
+        value={String(perPage)}
+        onChange={handlePerPage}
+      >
         {perPageOptions.map(({ value, label }) => (
           <option value={value} key={value}>
             {label}

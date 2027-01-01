@@ -21,6 +21,7 @@ import { useTerminalPagination } from '../../utils/terminal/useTerminalPaginatio
 import { useTerminalRefresh } from '../../utils/terminal/useTerminalRefresh'
 import { useTerminalRouteRenderer } from '../../utils/terminal/useTerminalRouteRenderer'
 import { useTerminalWorkflow } from '../../utils/terminal/useTerminalWorkflow'
+import Layout from '../layouts/CRT'
 
 const Terminal = () => {
   const eventQueue = useEventQueue()
@@ -244,6 +245,10 @@ const Terminal = () => {
   }
 
   return <Display props={terminalDisplayProps} />
+}
+
+Terminal.getLayout = function getLayout(page) {
+  return <Layout>{page}</Layout>
 }
 
 export default Terminal

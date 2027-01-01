@@ -1,7 +1,6 @@
 import { useQuery } from '@apollo/client'
 import { NextPage } from 'next'
 import { useRouter } from 'next/router'
-import { useState } from 'react'
 import { H, Level } from 'react-accessible-headings'
 
 import { makeUserEntriesQuery } from '../../../apollo/queries'
@@ -10,15 +9,23 @@ import EntrySummary from '../../../components/EntrySummary'
 import LoadingDots from '../../../components/LoadingDots'
 import PageSelector from '../../../components/PageSelector'
 import TypeOut from '../../../components/TypeOut'
+import { getListQuery, updateListQuery } from '../../../utils/listQuery'
 import Layout from '../../layouts/CRT'
 
 const UserEntries = () => {
   const router = useRouter()
   const userId = String(router.query.userId).toLowerCase()
-  const [order, setOrder] = useState('created')
-  const [direction, setDirection] = useState('asc')
-  const [page, setPage] = useState(0)
-  const [perPage, setPerPage] = useState(5)
+  const { order, direction, page, perPage } = getListQuery(router, 'created', [
+    'vote',
+    'created',
+    'none',
+  ])
+  const setPage = (update: (page: number) => number) =>
+    void updateListQuery(router, { page: String(update(page) + 1) })
+  const setOrder = (sort: string) => void updateListQuery(router, { sort, page: '1' })
+  const setDirection = (value: string) =>
+    void updateListQuery(router, { direction: value, page: '1' })
+  const setPerPage = (value: number) => void updateListQuery(router, { perPage: value, page: '1' })
 
   const { data, loading } = useQuery(makeUserEntriesQuery(order, direction, page, perPage), {
     variables: { userId },
@@ -38,6 +45,9 @@ const UserEntries = () => {
           onDirectionChange={setDirection}
           onOrderChange={setOrder}
           onPerPageChange={setPerPage}
+          order={order}
+          direction={direction}
+          perPage={perPage}
         />
 
         {entries &&

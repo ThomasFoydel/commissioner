@@ -7,9 +7,9 @@ export type TerminalDisplayProps = Parameters<typeof dispatchTerminalCommand>[1]
 }
 
 const TerminalDisplay = ({ props }: { props: TerminalDisplayProps }) => (
-  <div style={{ width: '100vw', height: 'calc(100vh - 30px)' }}>
+  <div style={{ width: '100%', height: '100%' }}>
     <Terminal
-      effects={{ screenEffects: false, scanner: false, textEffects: false }}
+      effects={{ screenEffects: false }}
       queue={props.eventQueue}
       onCommand={(command) => dispatchTerminalCommand(command, props)}
     />

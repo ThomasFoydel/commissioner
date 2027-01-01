@@ -28,7 +28,7 @@ interface RouteRendererOptions {
   displayCommissionDetails: (commission: Commission, isCurrent: () => boolean) => void
 }
 
-const bannerText = `\nCOMMISSIONER\ncommissions create help man about profile`
+const bannerText = `\nCOMMISSIONER\nAvailable commands: commissions, create, help, man, about, profile`
 
 const workflowPrompts = {
   'commission-prompt': 'to create a new commission, enter content:',
@@ -104,9 +104,9 @@ export const useTerminalRouteRenderer = ({
         const page = Math.max(0, (nextRoute.page || 1) - 1)
         const query = makeCommissionQuery(
           nextRoute.sort || 'created',
-          nextRoute.direction || 'desc',
+          nextRoute.direction || 'asc',
           page,
-          commissionsPerPage,
+          nextRoute.perPage || commissionsPerPage,
           user
         )
         return handleDisplayCommissions(
@@ -134,10 +134,10 @@ export const useTerminalRouteRenderer = ({
         setSelectedUser(null)
         const page = Math.max(0, (nextRoute.page || 1) - 1)
         const query = makeEntriesQuery(
-          nextRoute.sort || 'none',
+          nextRoute.sort || 'created',
           nextRoute.direction || 'asc',
           page,
-          entriesPerPage,
+          nextRoute.perPage || entriesPerPage,
           null
         )
         return handleDisplayEntries(
@@ -193,10 +193,10 @@ export const useTerminalRouteRenderer = ({
         setSelectedUser(user)
         const page = Math.max(0, (nextRoute.page || 1) - 1)
         const query = makeEntriesQuery(
-          nextRoute.sort || 'none',
+          nextRoute.sort || 'created',
           nextRoute.direction || 'asc',
           page,
-          entriesPerPage,
+          nextRoute.perPage || entriesPerPage,
           user
         )
         return handleDisplayEntries(

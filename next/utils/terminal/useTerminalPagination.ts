@@ -24,7 +24,8 @@ export const useTerminalPagination = ({
     userId: route.name === 'commissions' ? route.userId : undefined,
     page: page + 1,
     sort: sort || (route.name === 'commissions' ? route.sort : undefined) || 'created',
-    direction: direction || (route.name === 'commissions' ? route.direction : undefined) || 'desc',
+    direction: direction || (route.name === 'commissions' ? route.direction : undefined) || 'asc',
+    perPage: route.name === 'commissions' ? route.perPage : undefined,
   })
 
   const entriesRoute = (page: number, sort?: string, direction?: string) => {
@@ -40,15 +41,17 @@ export const useTerminalPagination = ({
           name: 'user-entries' as const,
           userId,
           page: page + 1,
-          sort: sort || currentSort || 'none',
+          sort: sort || currentSort || 'created',
           direction: direction || currentDirection || 'asc',
+          perPage: route.name === 'user-entries' ? route.perPage : undefined,
         }
       : {
           name: 'entries' as const,
           commissionId: commissionId || '',
           page: page + 1,
-          sort: sort || currentSort || 'none',
+          sort: sort || currentSort || 'created',
           direction: direction || currentDirection || 'asc',
+          perPage: route.name === 'entries' ? route.perPage : undefined,
         }
   }
 
@@ -59,9 +62,7 @@ export const useTerminalPagination = ({
       .toLowerCase()
     if (!commissionOrderFields.includes(normalized))
       return printLine(`invalid sort field. choose: ${commissionOrderFields.join(', ')}`)
-    navigate(
-      commissionRoute(0, normalized, route.name === 'commissions' ? route.direction : 'desc')
-    )
+    navigate(commissionRoute(0, normalized, route.name === 'commissions' ? route.direction : 'asc'))
   }
 
   const commissionsDirection = (direction: string) => {
@@ -97,7 +98,7 @@ export const useTerminalPagination = ({
     navigate(
       entriesRoute(
         0,
-        route.name === 'entries' || route.name === 'user-entries' ? route.sort : 'none',
+        route.name === 'entries' || route.name === 'user-entries' ? route.sort : 'created',
         normalized
       )
     )
