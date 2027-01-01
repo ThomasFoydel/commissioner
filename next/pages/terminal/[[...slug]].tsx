@@ -166,6 +166,7 @@ const Terminal = () => {
 
   const {
     displayCommissionDetailsById,
+    displayEntryById,
     viewEntries,
     entryDetails,
     commissionDetails,
@@ -306,6 +307,7 @@ const Terminal = () => {
     handleIPFSInput,
     handleEntryIpfs,
     displayCommissionDetailsById,
+    displayEntryById,
     displayUserCommissions,
     addReward,
     tipWinner,

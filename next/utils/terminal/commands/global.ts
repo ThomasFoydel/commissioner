@@ -19,6 +19,15 @@ export const globalCommands: TerminalCommand[] = [
     },
   },
   {
+    name: 'entry',
+    description: 'Open an entry by ID',
+    acceptsArgs: true,
+    execute: async (command, context) => {
+      if (!command.args[0]) return context.printLine('entry ID required')
+      await context.displayEntryById(command.args[0])
+    },
+  },
+  {
     name: 'user',
     description: 'View a user profile by address',
     acceptsArgs: true,

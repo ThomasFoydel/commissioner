@@ -69,6 +69,7 @@ export interface TerminalCommandContext {
     printLine: (content: string) => void
   ) => Promise<boolean>
   displayCommissionDetailsById: (id: string) => void | Promise<void>
+  displayEntryById: (id: string) => void | Promise<void>
   displayUserCommissions: (user: User) => void
   addReward: TextAction
   tipWinner: TextAction
