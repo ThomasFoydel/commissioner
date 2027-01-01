@@ -49,6 +49,8 @@ export const handleDisplayCommissionDetails = async (
     const characters = await makeCommissionString(commission, null, true)
     if (!isCurrent()) return
 
+    printLine('COMMISSION DETAILS')
+    printLine('')
     printLine(characters)
     printLine('')
 
@@ -112,8 +114,7 @@ export const handleCommissionDetails = (
   printLine: PrintLine,
   clear: () => void,
   navigateToCommission: (commission: Commission) => void,
-  setSelectedCommission: (commission: Commission) => void,
-  displayCommissionDetails: (commission: Commission) => void
+  setSelectedCommission: (commission: Commission) => void
 ) => {
   if (!commissionsDisplayed) return printLine('no commissions selected')
   if (!Number.isInteger(index) || index < 1 || index > commissionsDisplayed.length) {
@@ -122,7 +123,6 @@ export const handleCommissionDetails = (
   clear()
   navigateToCommission(commissionsDisplayed[Number(index) - 1])
   setSelectedCommission(commissionsDisplayed[Number(index) - 1])
-  displayCommissionDetails(commissionsDisplayed[Number(index) - 1])
 }
 
 export const handleDisplayCommissionDetailsById = async (

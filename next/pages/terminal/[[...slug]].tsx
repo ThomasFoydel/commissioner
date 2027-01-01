@@ -2,7 +2,7 @@ import { useEthers } from '@usedapp/core'
 import { useEventQueue } from 'crt-terminal'
 import { Contract } from 'ethers'
 import { Interface } from 'ethers/lib/utils'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import Display, { TerminalDisplayProps } from '../../components/TerminalDisplay'
 import useGetConfig from '../../utils/customHooks/useGetConfig'
@@ -40,8 +40,60 @@ const Terminal = () => {
   }, [])
 
   const config = useGetConfig()
-  const { account, library } = useEthers()
+  const { account, library, chainId } = useEthers()
   const signer = library && account ? library.getSigner(String(account)) : null
+  const hasRequestedSepolia = useRef(false)
+
+  useEffect(() => {
+    if (
+      !account ||
+      chainId === undefined ||
+      Number(chainId) === 11155111 ||
+      hasRequestedSepolia.current
+    ) {
+      return
+    }
+
+    const ethereum = (window as Window & { ethereum?: unknown }).ethereum as
+      | { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> }
+      | undefined
+
+    if (!ethereum) return
+    hasRequestedSepolia.current = true
+
+    const switchToSepolia = async () => {
+      try {
+        await ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: '0xaa36a7' }],
+        })
+      } catch (error) {
+        if ((error as { code?: number }).code !== 4902) {
+          console.warn('Unable to switch wallet to Sepolia:', error)
+          return
+        }
+
+        try {
+          await ethereum.request({
+            method: 'wallet_addEthereumChain',
+            params: [
+              {
+                chainId: '0xaa36a7',
+                chainName: 'Sepolia',
+                nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
+                rpcUrls: ['https://ethereum-sepolia-rpc.publicnode.com'],
+                blockExplorerUrls: ['https://sepolia.etherscan.io'],
+              },
+            ],
+          })
+        } catch (error) {
+          console.warn('Unable to add Sepolia to the wallet:', error)
+        }
+      }
+    }
+
+    void switchToSepolia()
+  }, [account, chainId])
   const factoryInterface = new Interface(factoryABI)
   const factoryContract =
     signer && config.factoryAddress
@@ -50,6 +102,7 @@ const Terminal = () => {
 
   const stateVals = {
     account,
+    chainId,
     selectedUser,
     route: router.current.name,
     routeHistory: router.history.map((route) => route.name).join(' > '),
@@ -120,7 +173,6 @@ const Terminal = () => {
     setSelectedEntry,
     setSelectedUser,
     navigate: router.navigate,
-    displayCommissionDetails,
   })
 
   const { refetchAndDisplayEntryDetails, refetchAndDisplayCommission } = useTerminalRefresh({
