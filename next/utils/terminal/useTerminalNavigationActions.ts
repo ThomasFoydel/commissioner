@@ -24,7 +24,6 @@ interface TerminalNavigationActionsOptions {
   setSelectedEntry: (entry: Entry) => void
   setSelectedUser: (user: User | null) => void
   navigate: (route: TerminalRoute) => void
-  displayCommissionDetails: (commission: Commission) => void
 }
 
 export const useTerminalNavigationActions = ({
@@ -41,7 +40,6 @@ export const useTerminalNavigationActions = ({
   setSelectedCommission,
   setSelectedEntry,
   navigate,
-  displayCommissionDetails,
 }: TerminalNavigationActionsOptions) => {
   const currentRouteRef = useRef(route)
   currentRouteRef.current = route
@@ -100,8 +98,7 @@ export const useTerminalNavigationActions = ({
       printLine,
       clear,
       (commission) => navigate({ name: 'commission', commissionId: commission.id }),
-      setSelectedCommission,
-      displayCommissionDetails
+      setSelectedCommission
     )
 
   const displayUserProfile = (user?: string) => {
