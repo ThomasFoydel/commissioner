@@ -23,6 +23,19 @@ export const dispatchTerminalCommand = async (command: string, context: Terminal
   if (routeHandled) return
 
   const normalized = command.toLowerCase().trim()
+  if (normalized === 'ipfs' && route.name === 'commission') {
+    const path = stateVals.selectedCommission?.prompt
+    if (path) context.openIpfs(path)
+    else printLine('no commission content available')
+    return
+  }
+  if (normalized === 'ipfs' && route.name === 'entry') {
+    const path = stateVals.selectedEntry?.ipfsPath
+    if (path) context.openIpfs(path)
+    else printLine('no entry content available')
+    return
+  }
+
   if (normalized === 'commands' || normalized === 'help') {
     printLine(
       `${page} page commands: ${getRouteHelp(route, stateVals.account as string | undefined, stateVals.selectedCommission)}${context.canGoForward ? ', forward' : ''}`

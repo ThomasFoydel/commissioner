@@ -113,7 +113,7 @@ const Terminal = () => {
     route: router.current.name,
     routeHistory: router.history.map((route) => route.name).join(' > '),
     selectedCommission,
-    selectedEntry: selectedEntry?.id,
+    selectedEntry,
   }
   const printState = () => {
     for (const [key, value] of Object.entries(stateVals)) {
@@ -124,6 +124,9 @@ const Terminal = () => {
   }
 
   const homePage = () => router.home()
+  const openIpfs = (path: string) => {
+    window.open(`https://ipfs.io/ipfs/${path}`, '_blank', 'noopener,noreferrer')
+  }
   const forwardPage = () => router.forward()
   const displayPage = getRouteScreen(router.current)
 
@@ -265,6 +268,7 @@ const Terminal = () => {
     printLine,
     returnToPreviousPage,
     forwardPage,
+    openIpfs,
     canGoForward: router.canGoForward,
     page: displayPage,
     route: router.current,

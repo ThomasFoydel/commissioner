@@ -75,7 +75,9 @@ export const handleDisplayCommissionDetails = async (
     const options = `${tipOptions}${triggerOption}${addRewardOption}${cancelOption}`
 
     const createEntryOption = userIsCommissioner ? '' : 'create entry, '
-    printLine(`commands: view entries, ${createEntryOption}${options}view commissioner, return`)
+    printLine(
+      `commands: view entries, ${createEntryOption}${options}view commissioner, ipfs, return`
+    )
   } finally {
     loading(false)
   }

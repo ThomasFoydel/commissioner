@@ -92,8 +92,9 @@ const processEntry = (entry: Entry, i: number | null) => {
       : voters.length > 0
         ? voters.join(',\n            ')
         : 'no voters yet'
+  const contentLimit = i === null ? 1000 : 120
   const displayContent =
-    content.length < 120 || i === null ? content.slice(0, 888) : `${content.slice(0, 120)}...`
+    content.length > contentLimit ? `${content.slice(0, contentLimit)}...` : content
   const index = typeof i === 'number' ? `\nINDEX ${i + 1}` : ''
   return `${index}
     ID: ${id}
@@ -172,6 +173,6 @@ export const handleDisplayEntryDetails = async (
   const entryText = processEntry(entryWithContent, null)
   printLine(`\nDETAILS FOR ENTRY ${entryWithContent.id}`)
   printLine(entryText)
-  printLine('commands: vote, view author, return')
+  printLine('commands: vote, view author, ipfs, return')
   return true
 }

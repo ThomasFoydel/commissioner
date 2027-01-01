@@ -4,6 +4,9 @@ import { formatEther } from 'ethers/lib/utils'
 
 import { timeStringFromSeconds } from '../time/format'
 
+const truncateTerminalContent = (content: string) =>
+  content.length > 1000 ? `${content.slice(0, 1000)}...` : content
+
 export const makeCommissionString = async (
   commission: Commission,
   index: number | null,
@@ -28,7 +31,9 @@ export const makeCommissionString = async (
     ? (await axios(`/api/ipfs/${winningEntry.ipfsPath}`))?.data?.content
     : ''
 
-  const winningEntryData = winningEntry ? `\n    WINNING ENTRY CONTENT: ${winningEntryContent}` : ''
+  const winningEntryData = winningEntry
+    ? `\n    WINNING ENTRY CONTENT: ${truncateTerminalContent(winningEntryContent)}`
+    : ''
   const triggerDetails =
     Number(timestamp) + Number(minTime) + 172800 < Date.now() / 1000 && active
       ? 'PUBLIC TRIGGER OPEN'
@@ -47,6 +52,11 @@ export const makeCommissionString = async (
     ENTRY COUNT: ${entryCount}
     ${active ? triggerDetails : ''}\n    `
 
+  const displayContent = includeDetails
+    ? truncateTerminalContent(content)
+    : content.length > 140
+      ? `${content.slice(0, 140)}...`
+      : content
   const characters = `
 ${index ? `index ${index}` : ''}
     COMMISION: ${id}
@@ -56,9 +66,7 @@ ${index ? `index ${index}` : ''}
         : `
     `
     }REWARD: ${formatEther(reward)} ETH
-    PROMPT: ${
-      !includeDetails && content.length > 140 ? content.slice(0, 140) + '...' : content
-    }${winner}${winningEntryData}
+    PROMPT: ${displayContent}${winner}${winningEntryData}
 `
   return characters
 }

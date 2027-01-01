@@ -35,10 +35,10 @@ const routeHelp: Record<TerminalRouteKey, string> = {
   'user-commissions':
     'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return',
   commission:
-    'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, return',
+    'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, ipfs, return',
   entries:
     'next, previous, sort (field), direction (asc/desc), page (page#), create entry, entry details (index#), return',
-  entry: 'vote, view author, return',
+  entry: 'vote, view author, ipfs, return',
   profile: 'user commissions, user entries, return',
   'user-entries': 'next, previous, sort (field), direction (asc/desc), page (page#), return',
   workflow: 'enter the requested value, return',

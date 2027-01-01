@@ -19,6 +19,7 @@ export interface TerminalCommandContext {
   stateVals: {
     selectedUser?: User | null
     selectedCommission?: Commission
+    selectedEntry?: Entry
     [key: string]: unknown
   }
   clear: () => void
@@ -26,6 +27,7 @@ export interface TerminalCommandContext {
   returnToPreviousPage: () => void
   forwardPage: () => void
   canGoForward: boolean
+  openIpfs: (path: string) => void
   commissionDetails: PageAction
   navigateWorkflow: (workflow: Extract<TerminalRoute, { name: 'workflow' }>['workflow']) => void
   setPromptPath: (path: string) => void
