@@ -19,7 +19,9 @@ export const dispatchTerminalCommand = async (command: string, context: Terminal
 
   const normalized = command.toLowerCase().trim()
   if (normalized === 'commands' || normalized === 'help') {
-    printLine(`${page} page commands: ${getRouteHelp(route)}`)
+    printLine(
+      `${page} page commands: ${getRouteHelp(route, stateVals.account as string | undefined, stateVals.selectedCommission)}`
+    )
     return
   }
   if (normalized.startsWith('state')) {

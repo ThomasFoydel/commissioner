@@ -29,11 +29,11 @@ export const routeCommandRegistry: RouteCommandRegistry = {
 }
 
 const routeHelp: Record<TerminalRouteKey, string> = {
-  home: 'Available commands: commissions, create, profile, help, man, about',
+  home: 'commands: commissions, create, profile, help, man, about',
   commissions:
-    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
   'user-commissions':
-    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
   commission:
     'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, return',
   entries:
@@ -54,4 +54,18 @@ export const getRouteCommands = (
   registry: RouteCommandRegistry
 ): TerminalCommand[] => registry[getRouteKey(route)] || []
 
-export const getRouteHelp = (route: TerminalRoute): string => routeHelp[getRouteKey(route)]
+export const getRouteHelp = (
+  route: TerminalRoute,
+  account?: string,
+  selectedCommission?: Commission
+): string => {
+  const help = routeHelp[getRouteKey(route)]
+  if (
+    route.name !== 'commission' ||
+    !account ||
+    selectedCommission?.commissioner.id !== account.toLowerCase()
+  ) {
+    return help
+  }
+  return help.replace('create entry, ', '')
+}
