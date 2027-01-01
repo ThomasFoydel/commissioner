@@ -50,7 +50,7 @@ export const handleDisplayCommissionDetails = async (
     if (!isCurrent()) return
 
     printLine(characters)
-    printLine('\\n')
+    printLine('')
 
     const { commissioner, timestamp, minTime, canBeCancelled, winningAuthor, active, forerunner } =
       commission
