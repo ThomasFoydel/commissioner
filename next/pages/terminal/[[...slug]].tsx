@@ -137,6 +137,10 @@ const Terminal = () => {
   })
 
   const returnToPreviousPage = () => {
+    if (router.history.length <= 1) {
+      router.home()
+      return
+    }
     if (router.current.name === 'workflow' && router.current.workflow === 'vote-confirm') {
       if (selectedEntry) refetchAndDisplayEntryDetails(false)
       if (selectedEntry) router.navigate({ name: 'entry', entryId: selectedEntry.id })

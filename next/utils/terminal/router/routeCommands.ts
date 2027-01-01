@@ -31,16 +31,16 @@ export const routeCommandRegistry: RouteCommandRegistry = {
 const routeHelp: Record<TerminalRouteKey, string> = {
   home: 'commands: commissions, create, profile, help, man, about',
   commissions:
-    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return',
   'user-commissions':
-    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
+    'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return',
   commission:
     'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, return',
   entries:
-    'next, previous, sort (field), direction (asc/desc), page (page#), create entry, entry details (index#)',
+    'next, previous, sort (field), direction (asc/desc), page (page#), create entry, entry details (index#), return',
   entry: 'vote, view author, return',
-  profile: 'user commissions, user entries',
-  'user-entries': 'next, previous, sort (field), direction (asc/desc), page (page#)',
+  profile: 'user commissions, user entries, return',
+  'user-entries': 'next, previous, sort (field), direction (asc/desc), page (page#), return',
   workflow: 'enter the requested value, return',
 }
 
