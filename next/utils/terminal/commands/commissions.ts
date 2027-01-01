@@ -56,7 +56,7 @@ export const handleDisplayCommissionDetails = async (
       commission
     const now = Date.now() / 1000
     const secondsPassed = now - Number(timestamp)
-    const userIsCommissioner = commissioner.id === account.toLowerCase()
+    const userIsCommissioner = Boolean(account) && commissioner.id === account.toLowerCase()
     const comTriggerOpen = secondsPassed > Number(minTime)
     const cancelOption = canBeCancelled && userIsCommissioner ? 'cancel, ' : ''
     const minTimePlusTwoDays = Number(minTime) + 172_800
