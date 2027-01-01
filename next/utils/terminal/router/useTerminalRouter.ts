@@ -9,6 +9,7 @@ const DEFAULT_ROUTE: TerminalRoute = { name: 'home' }
 export const useTerminalRouter = (initialRoute: TerminalRoute = DEFAULT_ROUTE): TerminalRouter => {
   const nextRouter = useNextRouter()
   const [history, setHistory] = useState<TerminalRoute[]>([initialRoute])
+  const [forwardHistory, setForwardHistory] = useState<TerminalRoute[]>([])
   const [ready, setReady] = useState(false)
   const current = history[history.length - 1]
 
@@ -19,13 +20,22 @@ export const useTerminalRouter = (initialRoute: TerminalRoute = DEFAULT_ROUTE): 
     setHistory((previous) => {
       if (isSameRoute(previous[previous.length - 1], route)) return previous
       const existingIndex = previous.map((item) => isSameRoute(item, route)).lastIndexOf(true)
-      return existingIndex >= 0 ? previous.slice(0, existingIndex + 1) : [...previous, route]
+      if (existingIndex >= 0) {
+        setForwardHistory((future) => [...previous.slice(existingIndex + 1), ...future])
+        return previous.slice(0, existingIndex + 1)
+      }
+      setForwardHistory((future) => {
+        if (future.length && isSameRoute(future[0], route)) return future.slice(1)
+        return []
+      })
+      return [...previous, route]
     })
   }, [])
 
   useEffect(() => {
     if (!nextRouter.isReady || ready) return
     setHistory([pathToRoute(nextRouter.asPath) || initialRoute])
+    setForwardHistory([])
     setReady(true)
   }, [nextRouter.isReady, nextRouter.asPath, ready, initialRoute])
 
@@ -62,7 +72,20 @@ export const useTerminalRouter = (initialRoute: TerminalRoute = DEFAULT_ROUTE): 
     return DEFAULT_ROUTE
   }, [history, nextRouter, updateUrl])
 
+  const forward = useCallback(() => {
+    if (typeof window !== 'undefined') window.history.forward()
+  }, [])
+
   const home = useCallback(() => updateUrl(DEFAULT_ROUTE), [updateUrl])
 
-  return { current, navigate, back, home, history, ready }
+  return {
+    current,
+    navigate,
+    back,
+    forward,
+    canGoForward: forwardHistory.length > 0,
+    home,
+    history,
+    ready,
+  }
 }

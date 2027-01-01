@@ -24,6 +24,8 @@ export interface TerminalCommandContext {
   clear: () => void
   homePage: () => void
   returnToPreviousPage: () => void
+  forwardPage: () => void
+  canGoForward: boolean
   commissionDetails: PageAction
   navigateWorkflow: (workflow: Extract<TerminalRoute, { name: 'workflow' }>['workflow']) => void
   setPromptPath: (path: string) => void

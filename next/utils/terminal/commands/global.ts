@@ -37,6 +37,11 @@ export const globalCommands: TerminalCommand[] = [
     execute: (_command, context) => context.returnToPreviousPage(),
   },
   {
+    name: 'forward',
+    description: 'Go forward to the next screen',
+    execute: (_command, context) => context.forwardPage(),
+  },
+  {
     name: 'clear',
     aliases: ['c'],
     description: 'Clear the terminal',

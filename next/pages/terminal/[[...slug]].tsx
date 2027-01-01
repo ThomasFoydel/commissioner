@@ -33,7 +33,13 @@ const Terminal = () => {
   const { print, clear, loading } = eventQueue.handlers
   const [selectedUser, setSelectedUser] = useState<User | null>()
 
-  const printLine = (content: string) => print([line(content)])
+  const printLine = (content: string) => {
+    const commandList =
+      content.startsWith('commands:') && router.canGoForward && !content.endsWith(', forward')
+        ? `${content}, forward`
+        : content
+    print([line(commandList)])
+  }
 
   useEffect(() => {
     document.getElementById('crt-command-line-input')?.setAttribute('autocomplete', 'off')
@@ -118,6 +124,7 @@ const Terminal = () => {
   }
 
   const homePage = () => router.home()
+  const forwardPage = () => router.forward()
   const displayPage = getRouteScreen(router.current)
 
   useTerminalRouteRenderer({
@@ -257,6 +264,8 @@ const Terminal = () => {
     homePage,
     printLine,
     returnToPreviousPage,
+    forwardPage,
+    canGoForward: router.canGoForward,
     page: displayPage,
     route: router.current,
     printState,

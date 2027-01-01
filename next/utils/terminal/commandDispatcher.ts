@@ -7,7 +7,12 @@ const globalCommandRegistry = createCommandRegistry(globalCommands)
 
 export const dispatchTerminalCommand = async (command: string, context: TerminalCommandContext) => {
   const { page, printLine, printState, stateVals, route } = context
-  const handled = await dispatchCommand(command, globalCommandRegistry, context)
+  const commands = context.canGoForward
+    ? globalCommandRegistry
+    : Object.fromEntries(
+        Object.entries(globalCommandRegistry).filter(([name]) => name !== 'forward')
+      )
+  const handled = await dispatchCommand(command, commands, context)
   if (handled) return
 
   const routeHandled = await dispatchCommand(
@@ -20,7 +25,7 @@ export const dispatchTerminalCommand = async (command: string, context: Terminal
   const normalized = command.toLowerCase().trim()
   if (normalized === 'commands' || normalized === 'help') {
     printLine(
-      `${page} page commands: ${getRouteHelp(route, stateVals.account as string | undefined, stateVals.selectedCommission)}`
+      `${page} page commands: ${getRouteHelp(route, stateVals.account as string | undefined, stateVals.selectedCommission)}${context.canGoForward ? ', forward' : ''}`
     )
     return
   }

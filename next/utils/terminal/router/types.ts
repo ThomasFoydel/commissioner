@@ -51,6 +51,8 @@ export interface TerminalRouter {
   current: TerminalRoute
   navigate: (route: TerminalRoute) => void
   back: () => TerminalRoute
+  forward: () => void
+  canGoForward: boolean
   home: () => void
   history: TerminalRoute[]
 }
