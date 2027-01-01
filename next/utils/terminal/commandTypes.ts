@@ -19,11 +19,15 @@ export interface TerminalCommandContext {
   stateVals: {
     selectedUser?: User | null
     selectedCommission?: Commission
+    selectedEntry?: Entry
     [key: string]: unknown
   }
   clear: () => void
   homePage: () => void
   returnToPreviousPage: () => void
+  forwardPage: () => void
+  canGoForward: boolean
+  openIpfs: (path: string) => void
   commissionDetails: PageAction
   navigateWorkflow: (workflow: Extract<TerminalRoute, { name: 'workflow' }>['workflow']) => void
   setPromptPath: (path: string) => void
@@ -65,6 +69,7 @@ export interface TerminalCommandContext {
     printLine: (content: string) => void
   ) => Promise<boolean>
   displayCommissionDetailsById: (id: string) => void | Promise<void>
+  displayEntryById: (id: string) => void | Promise<void>
   displayUserCommissions: (user: User) => void
   addReward: TextAction
   tipWinner: TextAction

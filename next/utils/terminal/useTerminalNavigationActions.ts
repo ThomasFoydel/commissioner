@@ -101,6 +101,8 @@ export const useTerminalNavigationActions = ({
       setSelectedCommission
     )
 
+  const displayEntryById = (id: string) => navigate({ name: 'entry', entryId: id })
+
   const displayUserProfile = (user?: string) => {
     const userId = user || account
     if (!userId) return printLine('metamask not connected')
@@ -117,6 +119,7 @@ export const useTerminalNavigationActions = ({
 
   return {
     displayCommissionDetailsById,
+    displayEntryById,
     viewEntries,
     entryDetails,
     commissionDetails,

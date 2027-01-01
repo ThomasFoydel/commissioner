@@ -28,7 +28,7 @@ interface RouteRendererOptions {
   displayCommissionDetails: (commission: Commission, isCurrent: () => boolean) => void
 }
 
-const bannerText = `\nCOMMISSIONER\nAvailable commands: commissions, create, help, man, about, profile`
+const bannerText = `\nCOMMISSIONER\ncommands: commissions, create, user (address), entry (id), about, profile`
 
 const workflowPrompts = {
   'commission-prompt': 'to create a new commission, enter content:',

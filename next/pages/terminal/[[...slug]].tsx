@@ -33,7 +33,13 @@ const Terminal = () => {
   const { print, clear, loading } = eventQueue.handlers
   const [selectedUser, setSelectedUser] = useState<User | null>()
 
-  const printLine = (content: string) => print([line(content)])
+  const printLine = (content: string) => {
+    const commandList =
+      content.startsWith('commands:') && router.canGoForward && !content.endsWith(', forward')
+        ? `${content}, forward`
+        : content
+    print([line(commandList)])
+  }
 
   useEffect(() => {
     document.getElementById('crt-command-line-input')?.setAttribute('autocomplete', 'off')
@@ -107,7 +113,7 @@ const Terminal = () => {
     route: router.current.name,
     routeHistory: router.history.map((route) => route.name).join(' > '),
     selectedCommission,
-    selectedEntry: selectedEntry?.id,
+    selectedEntry,
   }
   const printState = () => {
     for (const [key, value] of Object.entries(stateVals)) {
@@ -118,6 +124,10 @@ const Terminal = () => {
   }
 
   const homePage = () => router.home()
+  const openIpfs = (path: string) => {
+    window.open(`https://ipfs.io/ipfs/${path}`, '_blank', 'noopener,noreferrer')
+  }
+  const forwardPage = () => router.forward()
   const displayPage = getRouteScreen(router.current)
 
   useTerminalRouteRenderer({
@@ -137,6 +147,10 @@ const Terminal = () => {
   })
 
   const returnToPreviousPage = () => {
+    if (router.history.length <= 1) {
+      router.home()
+      return
+    }
     if (router.current.name === 'workflow' && router.current.workflow === 'vote-confirm') {
       if (selectedEntry) refetchAndDisplayEntryDetails(false)
       if (selectedEntry) router.navigate({ name: 'entry', entryId: selectedEntry.id })
@@ -152,6 +166,7 @@ const Terminal = () => {
 
   const {
     displayCommissionDetailsById,
+    displayEntryById,
     viewEntries,
     entryDetails,
     commissionDetails,
@@ -253,6 +268,9 @@ const Terminal = () => {
     homePage,
     printLine,
     returnToPreviousPage,
+    forwardPage,
+    openIpfs,
+    canGoForward: router.canGoForward,
     page: displayPage,
     route: router.current,
     printState,
@@ -289,6 +307,7 @@ const Terminal = () => {
     handleIPFSInput,
     handleEntryIpfs,
     displayCommissionDetailsById,
+    displayEntryById,
     displayUserCommissions,
     addReward,
     tipWinner,

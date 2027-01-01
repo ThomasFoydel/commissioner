@@ -30,7 +30,7 @@ export const handleDisplayCommissions = async (
     comStrings.forEach((com) => printLine(com))
     printLine('\n\n')
     printLine(
-      'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)'
+      'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return'
     )
   } finally {
     if (isCurrent()) loading(false)
@@ -49,7 +49,7 @@ export const handleDisplayCommissionDetails = async (
     const characters = await makeCommissionString(commission, null, true)
     if (!isCurrent()) return
 
-    printLine('COMMISSION DETAILS')
+    printLine('\nCOMMISSION DETAILS')
     printLine('')
     printLine(characters)
     printLine('')
@@ -74,7 +74,10 @@ export const handleDisplayCommissionDetails = async (
     const tipOptions = `${tipWinnerOption}${tipCommissionerOption}`
     const options = `${tipOptions}${triggerOption}${addRewardOption}${cancelOption}`
 
-    printLine(`commands: view entries, create entry, ${options}view commissioner, return`)
+    const createEntryOption = userIsCommissioner ? '' : 'create entry, '
+    printLine(
+      `commands: view entries, ${createEntryOption}${options}view commissioner, ipfs, return`
+    )
   } finally {
     loading(false)
   }
@@ -93,6 +96,8 @@ export const handleDisplayUser = async (
     if (!user) return printLine(`user ${account} not found`)
     setSelectedUser(user)
     navigateToProfile?.(user)
+    printLine('')
+    printLine('USER PROFILE')
     printLine(`user id ${account}`)
     printLine(`commissions created: ${user.commissionsCreated}`)
     printLine(`commissions cancelled: ${user.commissionsCancelled}`)
@@ -102,7 +107,7 @@ export const handleDisplayUser = async (
     printLine(`value earned: ${user.votesEarned}`)
     printLine(`value contributed: ${user.valueContributed}`)
     printLine(`votes cast: ${user.votesCast}`)
-    printLine('commands: user commissions, user entries')
+    printLine('commands: user commissions, user entries, return')
   } catch (err) {
     printLine(err instanceof Error ? err.message : String(err))
   }

@@ -28,22 +28,6 @@ export const routeCommandRegistry: RouteCommandRegistry = {
   commission: profileCommands.filter((command) => command.name === 'view commissioner'),
 }
 
-const routeHelp: Record<TerminalRouteKey, string> = {
-  home: 'Available commands: commissions, create, profile, help, man, about',
-  commissions:
-    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
-  'user-commissions':
-    'Available commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#)',
-  commission:
-    'view entries, create entry, cancel, select winner, add reward, tip winner, tip commissioner, view commissioner, return',
-  entries:
-    'next, previous, sort (field), direction (asc/desc), page (page#), create entry, entry details (index#)',
-  entry: 'vote, view author, return',
-  profile: 'user commissions, user entries',
-  'user-entries': 'next, previous, sort (field), direction (asc/desc), page (page#)',
-  workflow: 'enter the requested value, return',
-}
-
 export const getRouteKey = (route: TerminalRoute): TerminalRouteKey => {
   if (route.name === 'commissions' && route.userId) return 'user-commissions'
   return route.name
@@ -53,5 +37,3 @@ export const getRouteCommands = (
   route: TerminalRoute,
   registry: RouteCommandRegistry
 ): TerminalCommand[] => registry[getRouteKey(route)] || []
-
-export const getRouteHelp = (route: TerminalRoute): string => routeHelp[getRouteKey(route)]
