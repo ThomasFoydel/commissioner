@@ -7,6 +7,12 @@ const globalCommandRegistry = createCommandRegistry(globalCommands)
 
 export const dispatchTerminalCommand = async (command: string, context: TerminalCommandContext) => {
   const { printLine, printState, stateVals, route } = context
+
+  if (route.name === 'workflow' && route.workflow === 'commission-search') {
+    await handleWorkflowCommand(command, route, context)
+    return
+  }
+
   const commands = context.canGoForward
     ? globalCommandRegistry
     : Object.fromEntries(

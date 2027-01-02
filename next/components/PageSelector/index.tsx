@@ -1,6 +1,14 @@
 import React from 'react'
 
-const PageSelector = ({ onChange, page }: { onChange: Function; page: number }) => {
+const PageSelector = ({
+  onChange,
+  page,
+  maxPage,
+}: {
+  onChange: Function
+  page: number
+  maxPage?: number
+}) => {
   return (
     <div>
       <p className="center text-center mb-2">PAGE {page + 1}</p>
@@ -13,6 +21,7 @@ const PageSelector = ({ onChange, page }: { onChange: Function; page: number }) 
         </button>
         <button
           onClick={() => onChange((page: number) => page + 1)}
+          disabled={maxPage !== undefined && page >= maxPage}
           className="button w-[120px] ml-2"
         >
           next

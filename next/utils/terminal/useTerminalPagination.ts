@@ -21,11 +21,18 @@ export const useTerminalPagination = ({
 
   const commissionRoute = (page: number, sort?: string, direction?: string) => ({
     name: 'commissions' as const,
-    userId: route.name === 'commissions' ? route.userId : undefined,
+    userId:
+      route.name === 'commissions'
+        ? route.userId
+        : route.name === 'workflow' && 'userId' in route
+          ? route.userId
+          : undefined,
     page: page + 1,
     sort: sort || (route.name === 'commissions' ? route.sort : undefined) || 'created',
     direction: direction || (route.name === 'commissions' ? route.direction : undefined) || 'asc',
     perPage: route.name === 'commissions' ? route.perPage : undefined,
+    search: route.name === 'commissions' ? route.search : undefined,
+    searchField: route.name === 'commissions' ? route.searchField : undefined,
   })
 
   const entriesRoute = (page: number, sort?: string, direction?: string) => {
@@ -53,6 +60,14 @@ export const useTerminalPagination = ({
           direction: direction || currentDirection || 'asc',
           perPage: route.name === 'entries' ? route.perPage : undefined,
         }
+  }
+
+  const searchCommissions = (search: string, field?: 'prompt' | 'id' | 'address') => {
+    navigate({
+      ...commissionRoute(0),
+      search: search.trim() || undefined,
+      searchField: field,
+    })
   }
 
   const sortCommissions = (field: string) => {
@@ -112,6 +127,7 @@ export const useTerminalPagination = ({
 
   return {
     sortCommissions,
+    searchCommissions,
     commissionsDirection,
     commissionsNext,
     commissionsBack,

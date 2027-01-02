@@ -237,6 +237,7 @@ const Terminal = () => {
 
   const {
     sortCommissions,
+    searchCommissions,
     commissionsDirection,
     commissionsNext,
     commissionsBack,
@@ -292,6 +293,7 @@ const Terminal = () => {
     voteAmountInput,
     confirmVoteInput,
     sortCommissions,
+    searchCommissions,
     commissionsDirection,
     commissionsNext,
     commissionsBack,

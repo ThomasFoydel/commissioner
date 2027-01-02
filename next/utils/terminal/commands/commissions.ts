@@ -1,6 +1,7 @@
+import { BigNumber } from 'ethers'
 import { DocumentNode } from 'graphql'
 
-import { fetchCommission, fetchCommissions } from '../data/commissions'
+import { fetchCommission, fetchCommissions, searchCommissions } from '../data/commissions'
 import { getUser } from '../data/users'
 import { makeCommissionString } from '../formatting'
 
@@ -31,6 +32,59 @@ export const handleDisplayCommissions = async (
     printLine('\n\n')
     printLine(
       'commands: next, back, sort (field), direction (asc/desc), details (index#), page (page#), return'
+    )
+  } finally {
+    if (isCurrent()) loading(false)
+  }
+}
+
+export const handleDisplaySearchedCommissions = async (
+  printLine: PrintLine,
+  loading: SetLoading,
+  setCommissionsDisplayed: (commissions: Commission[]) => void,
+  search: string,
+  page: number,
+  perPage: number,
+  sort: string,
+  direction: string,
+  user?: User,
+  isCurrent: () => boolean = () => true,
+  field?: 'prompt' | 'id' | 'address'
+) => {
+  loading(true)
+  try {
+    const results = await searchCommissions(search, user, field)
+    if (!isCurrent()) return
+    if (sort !== 'none') {
+      results.sort((a, b) => {
+        let comparison = 0
+        if (sort === 'reward') {
+          const left = BigNumber.from(a.reward)
+          const right = BigNumber.from(b.reward)
+          comparison = left.lt(right) ? -1 : left.gt(right) ? 1 : 0
+        } else {
+          const field = sort === 'created' ? 'timestamp' : sort
+          const left = Number(a[field])
+          const right = Number(b[field])
+          comparison = left < right ? -1 : left > right ? 1 : 0
+        }
+        return direction === 'desc' ? -comparison : comparison
+      })
+    }
+    const start = page * perPage
+    const commissions = results.slice(start, start + perPage)
+    const comStrings = await Promise.all(
+      commissions.map((commission, index) => makeCommissionString(commission, index + 1, false))
+    )
+    if (!isCurrent()) return
+    printLine(`\nCOMMISSION SEARCH: ${search}${user ? ` BY USER ${user.id}` : ''}`)
+    printLine(`page ${page + 1} (${results.length} results)`)
+    setCommissionsDisplayed(commissions)
+    if (!commissions.length) printLine('no matching commissions')
+    comStrings.forEach((commission) => printLine(commission))
+    printLine('\n\n')
+    printLine(
+      'commands: search (query), next, back, sort (field), direction (asc/desc), details (index#), page (page#), return'
     )
   } finally {
     if (isCurrent()) loading(false)

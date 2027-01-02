@@ -3,11 +3,22 @@ import { TerminalRoute } from './types'
 const pagePath = (page?: number) =>
   `/page/${Number.isSafeInteger(page) && Number(page) > 0 ? page : 1}`
 
-const withSort = (path: string, route: { sort?: string; direction?: string; perPage?: number }) => {
+const withSort = (
+  path: string,
+  route: {
+    sort?: string
+    direction?: string
+    perPage?: number
+    search?: string
+    searchField?: string
+  }
+) => {
   const params = new URLSearchParams()
   if (route.sort) params.set('sort', route.sort)
   if (route.direction) params.set('direction', route.direction)
   if (route.perPage && route.perPage !== 5) params.set('perPage', String(route.perPage))
+  if (route.search) params.set('search', route.search)
+  if (route.searchField) params.set('searchField', route.searchField)
   const query = params.toString()
   return query ? `${path}?${query}` : path
 }
@@ -35,6 +46,10 @@ export const routeToPath = (route: TerminalRoute): string => {
       return `/terminal/users/${encodeURIComponent(route.userId)}`
     case 'workflow':
       switch (route.workflow) {
+        case 'commission-search':
+          return route.userId
+            ? `/terminal/users/${encodeURIComponent(route.userId)}/commissions/search`
+            : '/terminal/commissions/search'
         case 'commission-prompt':
           return '/terminal/commissions/create/prompt'
         case 'commission-reward':
@@ -79,6 +94,7 @@ export const pathToRoute = (url: string): TerminalRoute | null => {
 
   if (parts[0] !== 'terminal') return null
   const workflowRoutes: Record<string, TerminalRoute> = {
+    'commissions/search': { name: 'workflow', workflow: 'commission-search' },
     'commissions/create/prompt': { name: 'workflow', workflow: 'commission-prompt' },
     'commissions/create/reward': { name: 'workflow', workflow: 'commission-reward' },
     'commissions/create/min-time': { name: 'workflow', workflow: 'commission-min-time' },
@@ -100,6 +116,10 @@ export const pathToRoute = (url: string): TerminalRoute | null => {
       sort: params.get('sort') || undefined,
       direction: params.get('direction') || undefined,
       perPage: [5, 10, 20].includes(perPage) ? perPage : undefined,
+      search: params.get('search') || undefined,
+      searchField: (['prompt', 'id', 'address'].includes(params.get('searchField') || '')
+        ? params.get('searchField')
+        : undefined) as 'prompt' | 'id' | 'address' | undefined,
     }
   }
 
@@ -146,6 +166,13 @@ export const pathToRoute = (url: string): TerminalRoute | null => {
     return page ? { name: 'entries', commissionId: parts[2], ...listOptions(page) } : null
   }
   if (parts[1] === 'entries' && parts.length === 3) return { name: 'entry', entryId: parts[2] }
+  if (
+    parts[1] === 'users' &&
+    parts.length === 5 &&
+    parts[3] === 'commissions' &&
+    parts[4] === 'search'
+  )
+    return { name: 'workflow', workflow: 'commission-search', userId: parts[2] }
   if (parts[1] === 'users' && parts.length === 3) return { name: 'profile', userId: parts[2] }
   if (parts[1] === 'users' && parts.length === 6 && parts[3] === 'commissions') {
     const page = pageFrom(4)
