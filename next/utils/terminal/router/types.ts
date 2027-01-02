@@ -7,6 +7,8 @@ export type TerminalRoute =
       sort?: string
       direction?: string
       perPage?: number
+      search?: string
+      searchField?: 'prompt' | 'id' | 'address'
     }
   | { name: 'commission'; commissionId: string }
   | {
@@ -40,6 +42,7 @@ export type TerminalRoute =
       workflow: 'entry-content' | 'entry-confirm' | 'add-reward' | 'tip-winner' | 'tip-commissioner'
       commissionId: string
     }
+  | { name: 'workflow'; workflow: 'commission-search'; userId?: string }
   | {
       name: 'workflow'
       workflow: 'vote-amount' | 'vote-confirm'

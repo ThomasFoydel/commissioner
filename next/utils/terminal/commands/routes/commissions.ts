@@ -9,6 +9,21 @@ export const commissionListCommands: TerminalCommand[] = [
     },
   },
   {
+    name: 'search',
+    description: 'Search commission prompts, IDs, and commissioner addresses',
+    acceptsArgs: true,
+    execute: async (command, context) => {
+      if (!command.args.length) {
+        context.navigateWorkflow('commission-search')
+        return
+      }
+      const field = ['prompt', 'id', 'address'].includes(command.args[0].toLowerCase())
+        ? (command.args[0].toLowerCase() as 'prompt' | 'id' | 'address')
+        : undefined
+      await context.searchCommissions(command.args.slice(field ? 1 : 0).join(' '), field)
+    },
+  },
+  {
     name: 'sort',
     description: 'Sort commissions',
     acceptsArgs: true,

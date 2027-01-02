@@ -6,6 +6,7 @@ import {
   handleDisplayCommissions,
   handleDisplayEntries,
   handleDisplayEntryDetails,
+  handleDisplaySearchedCommissions,
   handleDisplayUser,
 } from './commands'
 import { fetchCommission, makeCommissionQuery } from './data/commissions'
@@ -31,6 +32,7 @@ interface RouteRendererOptions {
 const bannerText = `\nCOMMISSIONER\ncommands: commissions, create, user (address), entry (id), about, profile`
 
 const workflowPrompts = {
+  'commission-search': '\nenter a search query (or prompt, id, or address followed by a query):',
   'commission-prompt': 'to create a new commission, enter content:',
   'commission-reward': 'enter the commission reward (in ETH):',
   'commission-min-time': 'enter the minimum time (in days):',
@@ -102,6 +104,21 @@ export const useTerminalRouteRenderer = ({
         if (nextRoute.userId && !user) return printLine(`user ${nextRoute.userId} not found`)
         setSelectedUser(user || null)
         const page = Math.max(0, (nextRoute.page || 1) - 1)
+        if (nextRoute.search) {
+          return handleDisplaySearchedCommissions(
+            printLine,
+            loading,
+            setCommissionsDisplayed,
+            nextRoute.search,
+            page,
+            nextRoute.perPage || commissionsPerPage,
+            nextRoute.sort || 'created',
+            nextRoute.direction || 'asc',
+            user,
+            isCurrentRender,
+            nextRoute.searchField
+          )
+        }
         const query = makeCommissionQuery(
           nextRoute.sort || 'created',
           nextRoute.direction || 'asc',

@@ -25,6 +25,7 @@ export const handleWorkflowCommand = async (
     addReward,
     tipWinner,
     tipCommissioner,
+    searchCommissions,
     cancelCommission,
     chooseWinner,
     viewEntries,
@@ -40,6 +41,18 @@ export const handleWorkflowCommand = async (
 
   if (route.name === 'workflow') {
     switch (route.workflow) {
+      case 'commission-search': {
+        const input = command.trim()
+        const match = input.match(/^(prompt|id|address)\s+(.+)$/i)
+        const field = match ? (match[1].toLowerCase() as 'prompt' | 'id' | 'address') : undefined
+        const query = match ? match[2].trim() : input
+        if (!query) {
+          printLine('enter a search query, optionally prefixed with prompt, id, or address')
+          return true
+        }
+        await searchCommissions(query, field)
+        return true
+      }
       case 'commission-prompt': {
         const proceed = await handleIPFSInput(command, printLine, setPromptPath, loading)
         if (proceed) navigateWorkflow('commission-reward')

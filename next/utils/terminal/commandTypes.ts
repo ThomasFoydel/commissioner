@@ -9,6 +9,7 @@ export interface ParsedCommand {
 
 type AsyncAction = (...args: never[]) => void | Promise<void>
 type TextAction = (value: string) => void | Promise<void>
+export type CommissionSearchField = 'prompt' | 'id' | 'address'
 type PageAction = (page: number) => void | Promise<void>
 
 export interface TerminalCommandContext {
@@ -44,6 +45,7 @@ export interface TerminalCommandContext {
   voteAmountInput: TextAction
   confirmVoteInput: TextAction
   sortCommissions: TextAction
+  searchCommissions: (value: string, field?: CommissionSearchField) => void | Promise<void>
   commissionsDirection: TextAction
   commissionsNext: AsyncAction
   commissionsBack: AsyncAction
@@ -102,6 +104,7 @@ export type WorkflowCommandContext = Pick<
   | 'viewEntries'
   | 'entryDetails'
   | 'viewEntryAuthor'
+  | 'searchCommissions'
 >
 
 export interface TerminalCommand {

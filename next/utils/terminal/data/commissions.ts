@@ -84,3 +84,35 @@ export const makeCommissionQuery = (
     }
   `
 }
+
+export const searchCommissions = async (
+  search: string,
+  user?: User,
+  field?: 'prompt' | 'id' | 'address'
+) => {
+  const term = search.trim().toLowerCase()
+  if (!term) return []
+
+  const perPage = 100
+  const results: Commission[] = []
+
+  for (let page = 0; ; page++) {
+    const commissions = await fetchCommissions(
+      makeCommissionQuery('created', 'desc', page, perPage, user),
+      user
+    )
+    results.push(
+      ...commissions.filter((commission) => {
+        const matches = {
+          id: commission.id.toLowerCase().includes(term),
+          address: commission.commissioner.id.toLowerCase().includes(term),
+          prompt: commission.content.toLowerCase().includes(term),
+        }
+        return field ? matches[field] : Object.values(matches).some(Boolean)
+      })
+    )
+    if (commissions.length < perPage) break
+  }
+
+  return results
+}

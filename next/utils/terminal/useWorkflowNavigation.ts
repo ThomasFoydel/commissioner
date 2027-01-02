@@ -38,6 +38,13 @@ export const useWorkflowNavigation = ({
       route.name === 'workflow' && 'entryId' in route ? route.entryId : selectedEntryId
 
     switch (workflow) {
+      case 'commission-search':
+        navigate({
+          name: 'workflow',
+          workflow,
+          userId: route.name === 'commissions' ? route.userId : undefined,
+        })
+        return
       case 'commission-prompt':
       case 'commission-reward':
       case 'commission-min-time':
